@@ -62,6 +62,8 @@ export function FacultyManagement() {
     },
   });
 
+  const profilePictureUrl = form.watch('profilePictureUrl');
+
   const handlePhotoUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -119,7 +121,7 @@ export function FacultyManagement() {
                       <FormControl>
                         <div className="flex items-center gap-4">
                           <Avatar className="h-20 w-20">
-                            <AvatarImage src={form.getValues('profilePictureUrl')} data-ai-hint="person portrait" />
+                            {profilePictureUrl && <AvatarImage src={profilePictureUrl} data-ai-hint="person portrait" />}
                             <AvatarFallback>
                               {isGenerating ? <Loader2 className="animate-spin" /> : <UserPlus />}
                             </AvatarFallback>
