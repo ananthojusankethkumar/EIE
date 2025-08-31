@@ -1,7 +1,14 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { db, storage } from '@/lib/firebase';
+import { collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy } from 'firebase/firestore';
+import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
+
 import Image from 'next/image';
 import { PageHeader } from "@/components/feature/page-header";
 import { Button } from "@/components/ui/button";
@@ -13,22 +20,64 @@ import { Download, FileText, FileUp, GalleryHorizontal, ImagePlus, Loader2, Tras
 import { format } from "date-fns";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { useToast } from '@/hooks/use-toast';
+
+
+const documentSchema = z.object({
+  title: z.string().min(3, 'Title is required.'),
+});
+type DocumentFormValues = z.infer<typeof documentSchema>;
 
 type Document = {
-  id: number;
-  title: string;
+  id: string;
   fileName: string;
+  fileUrl: string;
+  fileStoragePath: string;
+  fileType: string;
   uploadDate: Date;
-  fileType: 'PDF' | 'DOCX' | 'XLSX';
   galleryUrls: string[];
-};
-
-const initialDocuments: Document[] = [];
+  galleryStoragePaths: string[];
+} & DocumentFormValues;
 
 export default function DocumentsPage() {
-  const [documents, setDocuments] = useState(initialDocuments);
+  const [documents, setDocuments] = useState<Document[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [docFile, setDocFile] = useState<File | null>(null);
   const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
-  const [isUploading, setIsUploading] = useState(false);
+  const { toast } = useToast();
+  
+  const form = useForm<DocumentFormValues>({
+    resolver: zodResolver(documentSchema),
+    defaultValues: { title: '' }
+  });
+
+  useEffect(() => {
+    const fetchDocuments = async () => {
+      try {
+        const q = query(collection(db, 'documents'), orderBy('uploadDate', 'desc'));
+        const querySnapshot = await getDocs(q);
+        const fetchedDocs: Document[] = querySnapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            ...data,
+            uploadDate: data.uploadDate.toDate(),
+          } as Document
+        });
+        setDocuments(fetchedDocs);
+      } catch (error) {
+        console.error("Error fetching documents: ", error);
+        toast({ variant: 'destructive', title: 'Error', description: 'Failed to fetch documents.' });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchDocuments();
+  }, [toast]);
+
+  const handleDocFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files?.[0]) setDocFile(e.target.files[0]);
+  };
 
   const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -38,21 +87,91 @@ export default function DocumentsPage() {
 
   const removeGalleryImage = (index: number) => {
     setGalleryFiles(prev => prev.filter((_, i) => i !== index));
+  };
+  
+  const onSubmit = async (data: DocumentFormValues) => {
+    if (!docFile) {
+      toast({ variant: 'destructive', title: 'Error', description: 'Please select a document file to upload.' });
+      return;
+    }
+    
+    try {
+      // 1. Upload Document
+      const docStorageRef = ref(storage, `documents/${Date.now()}-${docFile.name}`);
+      await uploadBytes(docStorageRef, docFile);
+      const fileUrl = await getDownloadURL(docStorageRef);
+
+      // 2. Upload Gallery
+      const galleryUrls: string[] = [];
+      const galleryStoragePaths: string[] = [];
+      for (const file of galleryFiles) {
+        const galleryStorageRef = ref(storage, `document-galleries/${data.title}/${Date.now()}-${file.name}`);
+        await uploadBytes(galleryStorageRef, file);
+        const url = await getDownloadURL(galleryStorageRef);
+        galleryUrls.push(url);
+        galleryStoragePaths.push(galleryStorageRef.fullPath);
+      }
+      
+      const fileExtension = docFile.name.split('.').pop()?.toUpperCase() || '';
+
+      // 3. Save to Firestore
+      const docRef = await addDoc(collection(db, 'documents'), {
+        ...data,
+        fileName: docFile.name,
+        fileUrl,
+        fileStoragePath: docStorageRef.fullPath,
+        fileType: fileExtension,
+        uploadDate: serverTimestamp(),
+        galleryUrls,
+        galleryStoragePaths,
+      });
+      
+      const newDoc = {
+        ...data,
+        id: docRef.id,
+        fileName: docFile.name,
+        fileUrl,
+        fileStoragePath: docStorageRef.fullPath,
+        fileType: fileExtension,
+        uploadDate: new Date(),
+        galleryUrls,
+        galleryStoragePaths,
+      };
+
+      setDocuments(prev => [newDoc, ...prev]);
+      toast({ title: 'Document Uploaded', description: `"${data.title}" has been added.`});
+      form.reset();
+      setDocFile(null);
+      setGalleryFiles([]);
+
+    } catch (error) {
+      console.error('Error uploading document:', error);
+      toast({ variant: 'destructive', title: 'Error', description: 'Failed to upload document.' });
+    }
+  };
+
+  const removeDocument = async (docToRemove: Document) => {
+    if(!confirm(`Are you sure you want to delete "${docToRemove.title}"?`)) return;
+    try {
+      await deleteDoc(doc(db, 'documents', docToRemove.id));
+      const fileRef = ref(storage, docToRemove.fileStoragePath);
+      await deleteObject(fileRef);
+
+      for(const path of docToRemove.galleryStoragePaths) {
+        const galleryRef = ref(storage, path);
+        await deleteObject(galleryRef);
+      }
+
+      setDocuments(prev => prev.filter(d => d.id !== docToRemove.id));
+      toast({ title: 'Document Removed' });
+    } catch (error) {
+      console.error("Error removing document: ", error);
+      toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove document.' });
+    }
   }
 
-  const handleUploadDocument = () => {
-    setIsUploading(true);
-    // Simulate API call
-    setTimeout(() => {
-      // Logic to upload document and gallery images
-      setIsUploading(false);
-      setGalleryFiles([]);
-      // Clear other form fields as well
-      // Maybe show a success toast
-    }, 1500);
-  }
-  
   const galleryPreviews = galleryFiles.map(file => URL.createObjectURL(file));
+  const isSubmitting = form.formState.isSubmitting;
 
   return (
     <div className="animate-fade-in">
@@ -62,44 +181,47 @@ export default function DocumentsPage() {
       />
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-1 animate-slide-in-from-bottom" style={{animationDelay: '100ms'}}>
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline flex items-center gap-2"><FileUp className="h-5 w-5" /> Upload Documents</CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-4">
-              <div className="grid gap-2">
-                <Label htmlFor="doc-title">Document Title</Label>
-                <Input id="doc-title" placeholder="e.g., Newsletter - September 2025" disabled={isUploading} />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="doc-file">File</Label>
-                <Input id="doc-file" type="file" accept=".pdf,.docx,.xlsx" disabled={isUploading} />
-              </div>
-               <div className="grid gap-2">
-                <Label>Photo Gallery (Optional)</Label>
-                <div className="grid grid-cols-3 gap-2">
-                  {galleryPreviews.map((src, index) => (
-                    <div key={src} className="relative group">
-                      <Image src={src} alt={`New gallery image ${index + 1}`} width={100} height={100} data-ai-hint="document photo" className="rounded-md object-cover aspect-square" />
-                      <Button variant="destructive" size="icon" className="absolute top-1 right-1 h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeGalleryImage(index)}>
-                        <X className="h-3 w-3" />
-                      </Button>
-                    </div>
-                  ))}
-                  <Label htmlFor="gallery-upload" className="flex flex-col items-center justify-center border-2 border-dashed rounded-md cursor-pointer aspect-square text-muted-foreground hover:bg-accent">
-                    <ImagePlus className="h-6 w-6" />
-                  </Label>
-                  <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleGalleryUpload} disabled={isUploading} />
+          <form onSubmit={form.handleSubmit(onSubmit)}>
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline flex items-center gap-2"><FileUp className="h-5 w-5" /> Upload Documents</CardTitle>
+              </CardHeader>
+              <CardContent className="grid gap-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="doc-title">Document Title</Label>
+                  <Input id="doc-title" placeholder="e.g., Newsletter - September 2025" {...form.register('title')} disabled={isSubmitting} />
+                  {form.formState.errors.title && <p className="text-sm text-destructive">{form.formState.errors.title.message}</p>}
                 </div>
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button onClick={handleUploadDocument} disabled={isUploading}>
-                {isUploading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {isUploading ? 'Uploading...' : 'Upload Document'}
-              </Button>
-            </CardFooter>
-          </Card>
+                <div className="grid gap-2">
+                  <Label htmlFor="doc-file">File</Label>
+                  <Input id="doc-file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx" onChange={handleDocFileUpload} disabled={isSubmitting} />
+                </div>
+                 <div className="grid gap-2">
+                  <Label>Photo Gallery (Optional)</Label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {galleryPreviews.map((src, index) => (
+                      <div key={src} className="relative group">
+                        <Image src={src} alt={`New gallery image ${index + 1}`} width={100} height={100} data-ai-hint="document photo" className="rounded-md object-cover aspect-square" />
+                        <Button variant="destructive" size="icon" className="absolute top-1 right-1 h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeGalleryImage(index)}>
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ))}
+                    <Label htmlFor="gallery-upload" className="flex flex-col items-center justify-center border-2 border-dashed rounded-md cursor-pointer aspect-square text-muted-foreground hover:bg-accent">
+                      <ImagePlus className="h-6 w-6" />
+                    </Label>
+                    <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleGalleryUpload} disabled={isSubmitting} />
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button type="submit" disabled={isSubmitting}>
+                  {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {isSubmitting ? 'Uploading...' : 'Upload Document'}
+                </Button>
+              </CardFooter>
+            </Card>
+          </form>
         </div>
         <div className="lg:col-span-2 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
           <Card>
@@ -107,7 +229,7 @@ export default function DocumentsPage() {
               <CardTitle className="font-headline">Uploaded Documents</CardTitle>
             </CardHeader>
             <CardContent>
-              {documents.length > 0 ? (
+              {isLoading ? <p>Loading documents...</p> : documents.length > 0 ? (
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -127,7 +249,7 @@ export default function DocumentsPage() {
                         <TableCell>{doc.fileType}</TableCell>
                         <TableCell>{format(doc.uploadDate, 'dd MMM yyyy')}</TableCell>
                         <TableCell className="text-right space-x-0">
-                          {doc.galleryUrls.length > 0 && (
+                          {doc.galleryUrls && doc.galleryUrls.length > 0 && (
                             <Dialog>
                               <DialogTrigger asChild>
                                 <Button variant="ghost" size="icon">
@@ -152,10 +274,12 @@ export default function DocumentsPage() {
                               </DialogContent>
                             </Dialog>
                           )}
-                          <Button variant="ghost" size="icon">
-                            <Download className="h-4 w-4" />
+                          <Button variant="ghost" size="icon" asChild>
+                            <a href={doc.fileUrl} target="_blank" rel="noopener noreferrer">
+                              <Download className="h-4 w-4" />
+                            </a>
                           </Button>
-                          <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                          <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => removeDocument(doc)}>
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </TableCell>

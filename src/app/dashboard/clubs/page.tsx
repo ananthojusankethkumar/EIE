@@ -1,7 +1,11 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { db, storage } from '@/lib/firebase';
+import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
+import { ref, uploadBytes, getDownloadURL, deleteObject, listAll } from 'firebase/storage';
+
 import Image from 'next/image';
 import { PageHeader } from "@/components/feature/page-header";
 import { Button } from "@/components/ui/button";
@@ -10,12 +14,42 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ImagePlus, Loader2, X } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
+const PAGE_ID = "clubs-and-interactions";
+
+type GalleryImage = {
+  url: string;
+  storagePath: string;
+};
 
 export default function ClubsPage() {
   const [content, setContent] = useState('');
-  const [images, setImages] = useState<string[]>([]);
+  const [images, setImages] = useState<GalleryImage[]>([]);
   const [newImageFiles, setNewImageFiles] = useState<File[]>([]);
   const [isSaving, setIsSaving] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const docRef = doc(db, 'pages', PAGE_ID);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          setContent(data.content || '');
+          setImages(data.images || []);
+        }
+      } catch (error) {
+        console.error("Error fetching clubs page data: ", error);
+        toast({ variant: 'destructive', title: 'Error', description: 'Could not load page data.' });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchData();
+  }, [toast]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -27,23 +61,94 @@ export default function ClubsPage() {
     setNewImageFiles(prev => prev.filter((_, i) => i !== index));
   }
   
-  const removeExistingImage = (index: number) => {
-    setImages(prev => prev.filter((_, i) => i !== index));
+  const removeExistingImage = async (index: number) => {
+    const imageToRemove = images[index];
+    if (!confirm(`Are you sure you want to delete this image? This will be saved immediately.`)) return;
+    
+    try {
+      // Delete from storage
+      const imageRef = ref(storage, imageToRemove.storagePath);
+      await deleteObject(imageRef);
+      
+      // Update firestore
+      const updatedImages = images.filter((_, i) => i !== index);
+      const docRef = doc(db, 'pages', PAGE_ID);
+      await updateDoc(docRef, { images: updatedImages });
+
+      setImages(updatedImages);
+      toast({ title: 'Image Removed' });
+
+    } catch (error) {
+      console.error("Error removing image: ", error);
+      toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove image.' });
+    }
   }
 
-  const handleSaveChanges = () => {
+  const handleSaveChanges = async () => {
     setIsSaving(true);
-    // Simulate API call
-    setTimeout(() => {
-      // Logic to save content and upload images would go here
-      setIsSaving(false);
-      setContent('');
+    try {
+      // 1. Upload new images
+      const newUploadedImages: GalleryImage[] = [];
+      for (const file of newImageFiles) {
+        const storageRef = ref(storage, `clubs-gallery/${Date.now()}-${file.name}`);
+        await uploadBytes(storageRef, file);
+        const url = await getDownloadURL(storageRef);
+        newUploadedImages.push({ url, storagePath: storageRef.fullPath });
+      }
+
+      // 2. Update Firestore
+      const docRef = doc(db, 'pages', PAGE_ID);
+      const docSnap = await getDoc(docRef);
+      
+      const allImages = [...images, ...newUploadedImages];
+
+      if (docSnap.exists()) {
+        await updateDoc(docRef, {
+          content,
+          images: allImages,
+          updatedAt: serverTimestamp(),
+        });
+      } else {
+        await setDoc(docRef, {
+          content,
+          images: allImages,
+          createdAt: serverTimestamp(),
+        });
+      }
+
+      setImages(allImages);
       setNewImageFiles([]);
-      // Maybe show a success toast
-    }, 1500);
+      toast({ title: 'Success', description: 'Page content has been saved.' });
+    } catch (error) {
+      console.error("Error saving clubs page data: ", error);
+      toast({ variant: 'destructive', title: 'Error', description: 'Failed to save changes.' });
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   const newImagePreviews = newImageFiles.map(file => URL.createObjectURL(file));
+
+  if (isLoading) {
+    return (
+      <div className="animate-fade-in">
+        <PageHeader
+          title="Clubs & Interactions"
+          description="Update content about club activities, industrial collaborations, and manage photo galleries."
+        />
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-headline">Manage Page Content</CardTitle>
+            <CardDescription>Use the editor to update text and upload images for the photo gallery.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Loader2 className="mx-auto h-12 w-12 animate-spin text-muted-foreground" />
+            <p className="text-center text-muted-foreground mt-4">Loading content...</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="animate-fade-in">
@@ -71,9 +176,9 @@ export default function ClubsPage() {
           <div className="grid gap-2">
             <Label htmlFor="gallery-images">Photo Gallery</Label>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {images.map((src, index) => (
-                <div key={index} className="relative group">
-                  <Image src={src} alt={`Gallery image ${index + 1}`} width={400} height={300} data-ai-hint="event photo" className="rounded-md object-cover aspect-video" />
+              {images.map((img, index) => (
+                <div key={img.storagePath} className="relative group">
+                  <Image src={img.url} alt={`Gallery image ${index + 1}`} width={400} height={300} data-ai-hint="event photo" className="rounded-md object-cover aspect-video" />
                   <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeExistingImage(index)}>
                     <X className="h-4 w-4" />
                   </Button>
@@ -105,3 +210,4 @@ export default function ClubsPage() {
     </div>
   );
 }
+
