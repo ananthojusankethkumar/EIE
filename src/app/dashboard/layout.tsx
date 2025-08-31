@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import React, { useState, useEffect } from 'react';
 import { getAuth, onAuthStateChanged, signOut, User } from 'firebase/auth';
 import { app } from '@/lib/firebase';
+import { EIELogo } from "@/components/icons";
 
 import {
   Briefcase,
@@ -84,6 +85,7 @@ export default function DashboardLayout({
       <Sidebar side="left" collapsible="icon">
         <SidebarHeader className="border-b">
           <div className="flex items-center gap-2">
+            <EIELogo className="w-6 h-6 text-primary" />
             <h1 className="text-lg font-semibold font-headline">Electronic Instrumentation Engineering</h1>
             <div className="flex-1" />
             <SidebarTrigger />
