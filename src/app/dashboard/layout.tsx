@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { getAuth, onAuthStateChanged, signOut, User } from 'firebase/auth';
 import { app } from '@/lib/firebase';
 import { EIELogo } from "@/components/icons";
@@ -67,10 +67,10 @@ export default function DashboardLayout({
     return () => unsubscribe();
   }, [auth, router]);
 
-  const handleLogout = async () => {
+  const handleLogout = useCallback(async () => {
     await signOut(auth);
     router.push('/');
-  };
+  }, [auth, router]);
 
   if (isLoading) {
     return (
