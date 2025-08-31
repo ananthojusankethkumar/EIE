@@ -53,7 +53,6 @@ export default function DashboardLayout({
       <Sidebar side="left" collapsible="icon">
         <SidebarHeader className="border-b">
           <div className="flex items-center gap-2">
-            <EIELogo className="size-6 text-primary" />
             <h1 className="text-lg font-semibold font-headline">Electronic Instrumentation Engineering</h1>
             <div className="flex-1" />
             <SidebarTrigger />
