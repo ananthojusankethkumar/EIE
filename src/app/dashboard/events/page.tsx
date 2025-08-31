@@ -64,6 +64,7 @@ export default function EventsPage() {
   });
 
   useEffect(() => {
+    let isMounted = true;
     const fetchEvents = async () => {
       try {
         const q = query(collection(db, 'events'), orderBy('date', 'desc'));
@@ -77,15 +78,25 @@ export default function EventsPage() {
             date: data.date.toDate(),
           } as Event);
         });
-        setEvents(fetchedEvents);
+        if (isMounted) {
+            setEvents(fetchedEvents);
+        }
       } catch (error: any) {
         console.error('Error fetching events:', error);
-        toast({ variant: 'destructive', title: 'Error fetching events', description: error.message });
+        if (isMounted) {
+            toast({ variant: 'destructive', title: 'Error fetching events', description: error.message });
+        }
       } finally {
-        setIsLoading(false);
+        if (isMounted) {
+            setIsLoading(false);
+        }
       }
     };
     fetchEvents();
+
+    return () => {
+        isMounted = false;
+    }
   }, [toast]);
 
   // ADD FORM handlers

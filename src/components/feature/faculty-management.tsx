@@ -78,6 +78,7 @@ export function FacultyManagement() {
   });
 
   useEffect(() => {
+    let isMounted = true;
     const fetchFaculty = async () => {
       try {
         const q = query(collection(db, 'faculty'), orderBy('fullName', 'asc'));
@@ -86,19 +87,28 @@ export function FacultyManagement() {
         querySnapshot.forEach((doc) => {
           faculty.push({ id: doc.id, ...(doc.data() as Omit<FacultyMember, 'id'>) });
         });
-        setFacultyList(faculty);
+        if(isMounted) {
+            setFacultyList(faculty);
+        }
       } catch (error: any) {
         console.error('Error fetching faculty:', error);
-        toast({
-          variant: 'destructive',
-          title: 'Error fetching faculty',
-          description: error.message,
-        });
+        if(isMounted) {
+            toast({
+              variant: 'destructive',
+              title: 'Error fetching faculty',
+              description: error.message,
+            });
+        }
       } finally {
-        setIsLoading(false);
+        if(isMounted) {
+            setIsLoading(false);
+        }
       }
     };
     fetchFaculty();
+    return () => {
+        isMounted = false;
+    };
   }, [toast]);
 
   const profilePictureUrl = form.watch('profilePictureUrl');

@@ -47,7 +47,7 @@ type Achievement = {
 export default function PlacementsAchievementsPage() {
   const [placements, setPlacements] = useState<Placement[]>([]);
   const [achievements, setAchievements] = useState<Achievement[]>([]);
-  const [logoFile, setLogoFile] = useState<File | null>([]);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
   const [isLoadingPlacements, setIsLoadingPlacements] = useState(true);
   const [isLoadingAchievements, setIsLoadingAchievements] = useState(true);
   const [editingPlacement, setEditingPlacement] = useState<Placement | null>(null);
@@ -64,34 +64,54 @@ export default function PlacementsAchievementsPage() {
 
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchPlacements = async () => {
+      setIsLoadingPlacements(true);
       try {
         const q = query(collection(db, 'placements'), orderBy('createdAt', 'desc'));
         const querySnapshot = await getDocs(q);
         const fetchedPlacements: Placement[] = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Placement));
-        setPlacements(fetchedPlacements);
+        if(isMounted) {
+            setPlacements(fetchedPlacements);
+        }
       } catch (error: any) {
-        toast({ variant: 'destructive', title: 'Error fetching placements', description: error.message });
+        if(isMounted) {
+            toast({ variant: 'destructive', title: 'Error fetching placements', description: error.message });
+        }
       } finally {
-        setIsLoadingPlacements(false);
+        if(isMounted) {
+            setIsLoadingPlacements(false);
+        }
       }
     };
     
     const fetchAchievements = async () => {
+      setIsLoadingAchievements(true);
       try {
         const q = query(collection(db, 'achievements'), orderBy('createdAt', 'desc'));
         const querySnapshot = await getDocs(q);
         const fetchedAchievements: Achievement[] = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Achievement));
-        setAchievements(fetchedAchievements);
+        if(isMounted) {
+            setAchievements(fetchedAchievements);
+        }
       } catch (error: any) {
-        toast({ variant: 'destructive', title: 'Error fetching achievements', description: error.message });
+        if(isMounted) {
+            toast({ variant: 'destructive', title: 'Error fetching achievements', description: error.message });
+        }
       } finally {
-        setIsLoadingAchievements(false);
+        if(isMounted) {
+            setIsLoadingAchievements(false);
+        }
       }
     };
 
     fetchPlacements();
     fetchAchievements();
+
+    return () => {
+        isMounted = false;
+    }
   }, [toast]);
 
   // Add Placement
@@ -114,7 +134,7 @@ export default function PlacementsAchievementsPage() {
         createdAt: serverTimestamp(),
       });
       
-      const newPlacement = { ...data, id: docRef.id, logoUrl, logoStoragePath: logoStorageRef.fullPath };
+      const newPlacement = { ...data, id: docRef.id, logoUrl, logoStoragePath: logoStorageRef.fullPath, createdAt: new Date() };
       setPlacements(prev => [newPlacement, ...prev]);
       toast({ title: 'Placement Added', description: `Placement for ${data.studentName} added.`});
       placementForm.reset();
@@ -179,7 +199,7 @@ export default function PlacementsAchievementsPage() {
   const handleSaveAchievement = async (data: AchievementFormValues) => {
     try {
       const docRef = await addDoc(collection(db, 'achievements'), { ...data, createdAt: serverTimestamp() });
-      setAchievements(prev => [{...data, id: docRef.id }, ...prev]);
+      setAchievements(prev => [{...data, id: docRef.id, createdAt: new Date() }, ...prev]);
       toast({ title: 'Achievement Added', description: `Achievement "${data.title}" added.`});
       achievementForm.reset();
     } catch (error: any) {

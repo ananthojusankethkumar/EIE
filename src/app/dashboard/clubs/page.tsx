@@ -32,23 +32,34 @@ export default function ClubsPage() {
   const { toast } = useToast();
 
   useEffect(() => {
+    let isMounted = true;
     const fetchData = async () => {
       try {
         const docRef = doc(db, 'pages', PAGE_ID);
         const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          setContent(data.content || '');
-          setImages(data.images || []);
+        if (isMounted) {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            setContent(data.content || '');
+            setImages(data.images || []);
+          }
         }
       } catch (error: any) {
         console.error("Error fetching clubs page data: ", error);
-        toast({ variant: 'destructive', title: 'Error fetching content', description: error.message });
+        if (isMounted) {
+            toast({ variant: 'destructive', title: 'Error fetching content', description: error.message });
+        }
       } finally {
-        setIsLoading(false);
+        if (isMounted) {
+            setIsLoading(false);
+        }
       }
     };
     fetchData();
+    
+    return () => {
+        isMounted = false;
+    };
   }, [toast]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {

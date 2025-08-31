@@ -60,6 +60,7 @@ export default function DocumentsPage() {
   });
 
   useEffect(() => {
+    let isMounted = true;
     const fetchDocuments = async () => {
       try {
         const q = query(collection(db, 'documents'), orderBy('uploadDate', 'desc'));
@@ -72,15 +73,25 @@ export default function DocumentsPage() {
             uploadDate: data.uploadDate.toDate(),
           } as Document
         });
-        setDocuments(fetchedDocs);
+        if (isMounted) {
+            setDocuments(fetchedDocs);
+        }
       } catch (error: any) {
         console.error("Error fetching documents: ", error);
-        toast({ variant: 'destructive', title: 'Error fetching documents', description: error.message });
+        if (isMounted) {
+            toast({ variant: 'destructive', title: 'Error fetching documents', description: error.message });
+        }
       } finally {
-        setIsLoading(false);
+        if (isMounted) {
+            setIsLoading(false);
+        }
       }
     };
     fetchDocuments();
+
+    return () => {
+        isMounted = false;
+    }
   }, [toast]);
 
   const handleDocFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => { if (e.target.files?.[0]) setDocFile(e.target.files[0]); };
