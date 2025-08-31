@@ -28,13 +28,13 @@ export default function DocumentsPage() {
   const [documents, setDocuments] = useState(initialDocuments);
 
   return (
-    <>
+    <div className="animate-fade-in">
       <PageHeader
         title="Newsletters & Documents"
         description="Upload and manage newsletters, MoUs, and other official documents."
       />
       <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 animate-slide-in-from-bottom" style={{animationDelay: '100ms'}}>
           <Card>
             <CardHeader>
               <CardTitle className="font-headline flex items-center gap-2"><FileUp className="h-5 w-5" /> Upload Document</CardTitle>
@@ -54,7 +54,7 @@ export default function DocumentsPage() {
             </CardFooter>
           </Card>
         </div>
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
           <Card>
             <CardHeader>
               <CardTitle className="font-headline">Uploaded Documents</CardTitle>
@@ -94,6 +94,6 @@ export default function DocumentsPage() {
           </Card>
         </div>
       </div>
-    </>
+    </div>
   );
 }

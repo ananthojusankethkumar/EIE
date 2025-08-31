@@ -49,13 +49,13 @@ export default function EventsPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
 
   return (
-    <>
+    <div className="animate-fade-in">
       <PageHeader
         title="Events & Announcements"
         description="Add new events, workshops, and seminars."
       />
       <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 animate-slide-in-from-bottom" style={{animationDelay: '100ms'}}>
           <Card>
             <CardHeader>
               <CardTitle className="font-headline">Add New Event</CardTitle>
@@ -111,7 +111,7 @@ export default function EventsPage() {
             </CardFooter>
           </Card>
         </div>
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
           <h2 className="text-xl font-bold mb-4 font-headline">Upcoming Events</h2>
           <div className="grid gap-6">
             {events.map((event) => (
@@ -156,6 +156,6 @@ export default function EventsPage() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

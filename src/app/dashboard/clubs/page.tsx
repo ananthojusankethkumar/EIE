@@ -38,12 +38,12 @@ export default function ClubsPage() {
   const newImagePreviews = newImages.map(file => URL.createObjectURL(file));
 
   return (
-    <>
+    <div className="animate-fade-in">
       <PageHeader
         title="Clubs & Interactions"
         description="Update content about club activities, industrial collaborations, and manage photo galleries."
       />
-      <Card>
+      <Card className="animate-slide-in-from-bottom">
         <CardHeader>
           <CardTitle className="font-headline">Manage Page Content</CardTitle>
           <CardDescription>Use the editor to update text and upload images for the photo gallery.</CardDescription>
@@ -87,6 +87,6 @@ export default function ClubsPage() {
           <Button>Save Changes</Button>
         </CardFooter>
       </Card>
-    </>
+    </div>
   );
 }

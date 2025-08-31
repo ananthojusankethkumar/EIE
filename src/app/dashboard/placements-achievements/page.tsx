@@ -28,7 +28,7 @@ export default function PlacementsAchievementsPage() {
   const [achievements, setAchievements] = useState(initialAchievements);
 
   return (
-    <>
+    <div className="animate-fade-in">
       <PageHeader
         title="Placements & Achievements"
         description="Showcase student placements and department achievements."
@@ -38,7 +38,7 @@ export default function PlacementsAchievementsPage() {
           <TabsTrigger value="placements"><Briefcase className="mr-2" /> Placements</TabsTrigger>
           <TabsTrigger value="achievements"><Trophy className="mr-2" /> Achievements</TabsTrigger>
         </TabsList>
-        <TabsContent value="placements" className="mt-6">
+        <TabsContent value="placements" className="mt-6 animate-slide-in-from-bottom">
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-1">
               <Card>
@@ -85,7 +85,7 @@ export default function PlacementsAchievementsPage() {
             </div>
           </div>
         </TabsContent>
-        <TabsContent value="achievements" className="mt-6">
+        <TabsContent value="achievements" className="mt-6 animate-slide-in-from-bottom">
            <div className="grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-1">
               <Card>
@@ -123,6 +123,6 @@ export default function PlacementsAchievementsPage() {
           </div>
         </TabsContent>
       </Tabs>
-    </>
+    </div>
   );
 }

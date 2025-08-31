@@ -49,12 +49,12 @@ const modules = [
 
 export default function DashboardPage() {
   return (
-    <>
+    <div className="animate-fade-in">
       <PageHeader title="Dashboard" description="Manage your website content from one place." />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {modules.map((module) => (
+        {modules.map((module, index) => (
           <Link key={module.href} href={module.href}>
-            <Card className="hover:bg-card/80 hover:border-primary/50 transition-colors h-full">
+            <Card className="hover:bg-card/80 hover:border-primary/50 transition-colors h-full animate-slide-in-from-bottom" style={{animationDelay: `${index * 100}ms`}}>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-base font-medium font-headline">
                   {module.title}
@@ -70,6 +70,6 @@ export default function DashboardPage() {
           </Link>
         ))}
       </div>
-    </>
+    </div>
   );
 }
