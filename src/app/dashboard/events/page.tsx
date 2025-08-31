@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -9,9 +10,11 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/feature/page-header";
-import { CalendarIcon, Clock, MapPin } from "lucide-react";
+import { CalendarIcon, Clock, GalleryHorizontal, MapPin, ImagePlus, X } from "lucide-react";
 import { format } from "date-fns";
 import Image from "next/image";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 type Event = {
   id: number;
@@ -21,6 +24,7 @@ type Event = {
   venue: string;
   description: string;
   posterUrl: string;
+  galleryUrls: string[];
 };
 
 const initialEvents: Event[] = [
@@ -32,6 +36,11 @@ const initialEvents: Event[] = [
     venue: 'Seminar Hall A',
     description: 'A deep dive into the applications of artificial intelligence in modern medicine.',
     posterUrl: 'https://picsum.photos/800/600?random=1',
+    galleryUrls: [
+      'https://picsum.photos/seed/event1-1/800/600',
+      'https://picsum.photos/seed/event1-2/800/600',
+      'https://picsum.photos/seed/event1-3/800/600',
+    ],
   },
   {
     id: 2,
@@ -41,12 +50,29 @@ const initialEvents: Event[] = [
     venue: 'Main Auditorium',
     description: 'Featuring keynote speakers from top tech companies and student project showcases.',
     posterUrl: 'https://picsum.photos/800/600?random=2',
+    galleryUrls: [
+      'https://picsum.photos/seed/event2-1/800/600',
+      'https://picsum.photos/seed/event2-2/800/600',
+    ],
   },
 ];
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>(initialEvents);
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
+
+  const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setGalleryFiles(prev => [...prev, ...Array.from(e.target.files!)]);
+    }
+  };
+
+  const removeGalleryImage = (index: number) => {
+    setGalleryFiles(prev => prev.filter((_, i) => i !== index));
+  }
+  
+  const galleryPreviews = galleryFiles.map(file => URL.createObjectURL(file));
 
   return (
     <div className="animate-fade-in">
@@ -105,6 +131,23 @@ export default function EventsPage() {
                 <Label htmlFor="poster">Event Poster</Label>
                 <Input id="poster" type="file" accept="image/*" />
               </div>
+               <div className="grid gap-2">
+                <Label>Photo Gallery</Label>
+                <div className="grid grid-cols-3 gap-2">
+                  {galleryPreviews.map((src, index) => (
+                    <div key={src} className="relative group">
+                      <Image src={src} alt={`New gallery image ${index + 1}`} width={100} height={100} data-ai-hint="event photo" className="rounded-md object-cover aspect-square" />
+                      <Button variant="destructive" size="icon" className="absolute top-1 right-1 h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeGalleryImage(index)}>
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ))}
+                  <Label htmlFor="gallery-upload" className="flex flex-col items-center justify-center border-2 border-dashed rounded-md cursor-pointer aspect-square text-muted-foreground hover:bg-accent">
+                    <ImagePlus className="h-6 w-6" />
+                  </Label>
+                  <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleGalleryUpload} />
+                </div>
+              </div>
             </CardContent>
             <CardFooter>
               <Button>Save Event</Button>
@@ -146,8 +189,34 @@ export default function EventsPage() {
                       </div>
                       <p className="text-muted-foreground mt-2">{event.description}</p>
                     </CardContent>
-                    <CardFooter>
+                    <CardFooter className="gap-2">
                         <Button variant="outline" size="sm">Edit</Button>
+                        {event.galleryUrls.length > 0 && (
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <Button variant="secondary" size="sm">
+                                <GalleryHorizontal className="mr-2 h-4 w-4" />
+                                View Gallery
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-3xl">
+                              <DialogHeader>
+                                <DialogTitle>{event.title} - Photo Gallery</DialogTitle>
+                              </DialogHeader>
+                              <Carousel className="w-full">
+                                <CarouselContent>
+                                  {event.galleryUrls.map((url, index) => (
+                                    <CarouselItem key={index}>
+                                      <Image src={url} alt={`Gallery image ${index + 1}`} width={1200} height={800} data-ai-hint="event photo" className="rounded-md object-contain" />
+                                    </CarouselItem>
+                                  ))}
+                                </CarouselContent>
+                                <CarouselPrevious />
+                                <CarouselNext />
+                              </Carousel>
+                            </DialogContent>
+                          </Dialog>
+                        )}
                     </CardFooter>
                   </div>
                 </div>
