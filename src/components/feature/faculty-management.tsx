@@ -27,8 +27,7 @@ import {
 } from '@/components/ui/card';
 import { Avatar, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Trash2, UserPlus } from 'lucide-react';
-import Image from 'next/image';
+import { Loader2, Trash2, User, UserPlus } from 'lucide-react';
 import { AvatarFallback } from '@radix-ui/react-avatar';
 
 const facultySchema = z.object({
@@ -48,7 +47,6 @@ const initialFaculty: FacultyMember[] = [];
 export function FacultyManagement() {
   const [facultyList, setFacultyList] = useState<FacultyMember[]>(initialFaculty);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [originalPhoto, setOriginalPhoto] = useState<string | null>(null);
   const { toast } = useToast();
 
   const form = useForm<FacultyFormValues>({
@@ -67,7 +65,6 @@ export function FacultyManagement() {
     if (!file) return;
 
     setIsGenerating(true);
-    setOriginalPhoto(URL.createObjectURL(file));
     form.setValue('profilePictureUrl', '');
 
     const reader = new FileReader();
@@ -76,12 +73,11 @@ export function FacultyManagement() {
       try {
         const photoDataUri = reader.result as string;
         const result = await generateCircularProfilePicture({ photoDataUri });
-        form.setValue('profilePictureUrl', result.circularPhotoDataUri);
+        form.setValue('profilePictureUrl', result.circularPhotoDataUri, { shouldValidate: true });
         toast({ title: 'Success', description: 'Circular profile picture generated.' });
       } catch (error) {
         console.error('Error generating profile picture:', error);
         toast({ variant: 'destructive', title: 'Error', description: 'Failed to generate profile picture.' });
-        setOriginalPhoto(null);
       } finally {
         setIsGenerating(false);
       }
@@ -96,12 +92,13 @@ export function FacultyManagement() {
     setFacultyList((prev) => [newFaculty, ...prev]);
     toast({ title: 'Faculty Added', description: `${data.fullName} has been added to the list.` });
     form.reset();
-    setOriginalPhoto(null);
   };
+
+  const isSubmitting = form.formState.isSubmitting;
 
   return (
     <div className="grid gap-8 lg:grid-cols-3">
-      <div className="lg:col-span-1">
+      <div className="lg:col-span-1 animate-slide-in-from-bottom" style={{animationDelay: '100ms'}}>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <Card>
@@ -119,12 +116,12 @@ export function FacultyManagement() {
                       <FormControl>
                         <div className="flex items-center gap-4">
                           <Avatar className="h-20 w-20">
-                            {profilePictureUrl ? <AvatarImage src={profilePictureUrl} data-ai-hint="person portrait" /> : null}
+                            {profilePictureUrl && <AvatarImage src={profilePictureUrl} data-ai-hint="person portrait" />}
                             <AvatarFallback>
                               {isGenerating ? <Loader2 className="animate-spin" /> : <UserPlus />}
                             </AvatarFallback>
                           </Avatar>
-                          <Input id="picture" type="file" accept="image/*" onChange={handlePhotoUpload} className="max-w-xs" disabled={isGenerating} />
+                          <Input id="picture" type="file" accept="image/*" onChange={handlePhotoUpload} className="max-w-xs" disabled={isGenerating || isSubmitting} />
                         </div>
                       </FormControl>
                       <FormMessage />
@@ -138,7 +135,7 @@ export function FacultyManagement() {
                     <FormItem>
                       <FormLabel>Full Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Dr. John Doe" {...field} />
+                        <Input placeholder="e.g., Dr. John Doe" {...field} disabled={isSubmitting} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -151,7 +148,7 @@ export function FacultyManagement() {
                     <FormItem>
                       <FormLabel>Position</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Professor" {...field} />
+                        <Input placeholder="e.g., Professor" {...field} disabled={isSubmitting} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -159,15 +156,16 @@ export function FacultyManagement() {
                 />
               </CardContent>
               <CardFooter>
-                <Button type="submit" disabled={isGenerating || !form.formState.isValid}>
-                  {isGenerating ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Generating...</> : 'Save Faculty'}
+                <Button type="submit" disabled={isGenerating || isSubmitting}>
+                  {(isGenerating || isSubmitting) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {isGenerating ? 'Generating...' : isSubmitting ? 'Saving...' : 'Save Faculty'}
                 </Button>
               </CardFooter>
             </Card>
           </form>
         </Form>
       </div>
-      <div className="lg:col-span-2">
+      <div className="lg:col-span-2 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
         <h2 className="text-xl font-bold mb-4 font-headline">Current Faculty</h2>
         {facultyList.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -195,8 +193,10 @@ export function FacultyManagement() {
           </div>
         ) : (
           <Card>
-              <CardContent className="py-12 text-center">
-                  <p className="text-muted-foreground">No faculty members added yet.</p>
+              <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+                  <User className="h-12 w-12 text-muted-foreground" />
+                  <p className="mt-4 text-lg font-medium text-muted-foreground">No faculty members added yet.</p>
+                  <p className="text-sm text-muted-foreground">Use the form on the left to add your first faculty member.</p>
               </CardContent>
           </Card>
         )}

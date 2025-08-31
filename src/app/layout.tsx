@@ -9,7 +9,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'EIE Content Hub',
+  title: 'Electronic Instrumentation Engineering',
   description: 'Admin Portal for EIE Department Content Management',
 };
 

@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState } from 'react';
@@ -11,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/feature/page-header";
-import { CalendarIcon, Clock, GalleryHorizontal, MapPin, ImagePlus, X } from "lucide-react";
+import { Calendar as CalendarIconLucide, Clock, GalleryHorizontal, MapPin, ImagePlus, X, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -34,6 +33,7 @@ export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>(initialEvents);
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
 
   const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -45,6 +45,16 @@ export default function EventsPage() {
     setGalleryFiles(prev => prev.filter((_, i) => i !== index));
   }
   
+  const handleSaveEvent = () => {
+    setIsSaving(true);
+    // Simulate API call
+    setTimeout(() => {
+      setIsSaving(false);
+      setGalleryFiles([]);
+      // Reset other form fields
+    }, 1500);
+  }
+
   const galleryPreviews = galleryFiles.map(file => URL.createObjectURL(file));
 
   return (
@@ -62,7 +72,7 @@ export default function EventsPage() {
             <CardContent className="grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="title">Event Title</Label>
-                <Input id="title" placeholder="e.g., Guest Lecture Series" />
+                <Input id="title" placeholder="e.g., Guest Lecture Series" disabled={isSaving} />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid gap-2">
@@ -72,8 +82,9 @@ export default function EventsPage() {
                       <Button
                         variant={"outline"}
                         className="justify-start text-left font-normal"
+                        disabled={isSaving}
                       >
-                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        <CalendarIconLucide className="mr-2 h-4 w-4" />
                         {date ? format(date, "PPP") : <span>Pick a date</span>}
                       </Button>
                     </PopoverTrigger>
@@ -89,20 +100,20 @@ export default function EventsPage() {
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="time">Time</Label>
-                  <Input id="time" type="time" />
+                  <Input id="time" type="time" disabled={isSaving} />
                 </div>
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="venue">Venue</Label>
-                <Input id="venue" placeholder="e.g., Seminar Hall B" />
+                <Input id="venue" placeholder="e.g., Seminar Hall B" disabled={isSaving} />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="description">Description</Label>
-                <Textarea id="description" placeholder="Describe the event..." />
+                <Textarea id="description" placeholder="Describe the event..." disabled={isSaving} />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="poster">Event Poster</Label>
-                <Input id="poster" type="file" accept="image/*" />
+                <Input id="poster" type="file" accept="image/*" disabled={isSaving} />
               </div>
                <div className="grid gap-2">
                 <Label>Photo Gallery</Label>
@@ -118,12 +129,15 @@ export default function EventsPage() {
                   <Label htmlFor="gallery-upload" className="flex flex-col items-center justify-center border-2 border-dashed rounded-md cursor-pointer aspect-square text-muted-foreground hover:bg-accent">
                     <ImagePlus className="h-6 w-6" />
                   </Label>
-                  <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleGalleryUpload} />
+                  <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleGalleryUpload} disabled={isSaving}/>
                 </div>
               </div>
             </CardContent>
             <CardFooter>
-              <Button>Save Event</Button>
+              <Button onClick={handleSaveEvent} disabled={isSaving}>
+                {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isSaving ? 'Saving...' : 'Save Event'}
+              </Button>
             </CardFooter>
           </Card>
         </div>
@@ -150,7 +164,7 @@ export default function EventsPage() {
                       </CardHeader>
                       <CardContent className="grid gap-2 text-sm">
                         <div className="flex items-center gap-2">
-                          <CalendarIcon className="h-4 w-4 text-muted-foreground" />
+                          <CalendarIconLucide className="h-4 w-4 text-muted-foreground" />
                           <span>{format(event.date, "MMMM d, yyyy")}</span>
                         </div>
                         <div className="flex items-center gap-2">
@@ -199,8 +213,10 @@ export default function EventsPage() {
             </div>
           ) : (
              <Card>
-                <CardContent className="py-12 text-center">
-                    <p className="text-muted-foreground">No upcoming events. Add one to get started!</p>
+                <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+                    <CalendarIconLucide className="h-12 w-12 text-muted-foreground" />
+                    <p className="mt-4 text-lg font-medium text-muted-foreground">No upcoming events.</p>
+                    <p className="text-sm text-muted-foreground">Use the form on the left to add a new event.</p>
                 </CardContent>
             </Card>
           )}

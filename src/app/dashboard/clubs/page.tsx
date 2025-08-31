@@ -9,12 +9,13 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ImagePlus, X } from 'lucide-react';
+import { ImagePlus, Loader2, X } from 'lucide-react';
 
 export default function ClubsPage() {
   const [content, setContent] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [newImageFiles, setNewImageFiles] = useState<File[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -28,6 +29,18 @@ export default function ClubsPage() {
   
   const removeExistingImage = (index: number) => {
     setImages(prev => prev.filter((_, i) => i !== index));
+  }
+
+  const handleSaveChanges = () => {
+    setIsSaving(true);
+    // Simulate API call
+    setTimeout(() => {
+      // Logic to save content and upload images would go here
+      setIsSaving(false);
+      setContent('');
+      setNewImageFiles([]);
+      // Maybe show a success toast
+    }, 1500);
   }
 
   const newImagePreviews = newImageFiles.map(file => URL.createObjectURL(file));
@@ -52,6 +65,7 @@ export default function ClubsPage() {
               onChange={(e) => setContent(e.target.value)}
               rows={10}
               placeholder="Write about club activities..."
+              disabled={isSaving}
             />
           </div>
           <div className="grid gap-2">
@@ -77,12 +91,15 @@ export default function ClubsPage() {
                 <ImagePlus className="h-8 w-8" />
                 <span>Upload More</span>
               </Label>
-              <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleImageUpload} />
+              <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleImageUpload} disabled={isSaving} />
             </div>
           </div>
         </CardContent>
         <CardFooter>
-          <Button>Save Changes</Button>
+          <Button onClick={handleSaveChanges} disabled={isSaving}>
+            {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {isSaving ? 'Saving...' : 'Save Changes'}
+          </Button>
         </CardFooter>
       </Card>
     </div>

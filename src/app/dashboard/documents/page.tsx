@@ -9,7 +9,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Download, FileText, FileUp, GalleryHorizontal, ImagePlus, Trash2, X } from "lucide-react";
+import { Download, FileText, FileUp, GalleryHorizontal, ImagePlus, Loader2, Trash2, X } from "lucide-react";
 import { format } from "date-fns";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
@@ -28,6 +28,7 @@ const initialDocuments: Document[] = [];
 export default function DocumentsPage() {
   const [documents, setDocuments] = useState(initialDocuments);
   const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
 
   const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -37,6 +38,18 @@ export default function DocumentsPage() {
 
   const removeGalleryImage = (index: number) => {
     setGalleryFiles(prev => prev.filter((_, i) => i !== index));
+  }
+
+  const handleUploadDocument = () => {
+    setIsUploading(true);
+    // Simulate API call
+    setTimeout(() => {
+      // Logic to upload document and gallery images
+      setIsUploading(false);
+      setGalleryFiles([]);
+      // Clear other form fields as well
+      // Maybe show a success toast
+    }, 1500);
   }
   
   const galleryPreviews = galleryFiles.map(file => URL.createObjectURL(file));
@@ -56,11 +69,11 @@ export default function DocumentsPage() {
             <CardContent className="grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="doc-title">Document Title</Label>
-                <Input id="doc-title" placeholder="e.g., Newsletter - September 2025" />
+                <Input id="doc-title" placeholder="e.g., Newsletter - September 2025" disabled={isUploading} />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="doc-file">File</Label>
-                <Input id="doc-file" type="file" accept=".pdf,.docx,.xlsx" />
+                <Input id="doc-file" type="file" accept=".pdf,.docx,.xlsx" disabled={isUploading} />
               </div>
                <div className="grid gap-2">
                 <Label>Photo Gallery (Optional)</Label>
@@ -76,12 +89,15 @@ export default function DocumentsPage() {
                   <Label htmlFor="gallery-upload" className="flex flex-col items-center justify-center border-2 border-dashed rounded-md cursor-pointer aspect-square text-muted-foreground hover:bg-accent">
                     <ImagePlus className="h-6 w-6" />
                   </Label>
-                  <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleGalleryUpload} />
+                  <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleGalleryUpload} disabled={isUploading} />
                 </div>
               </div>
             </CardContent>
             <CardFooter>
-              <Button>Upload Document</Button>
+              <Button onClick={handleUploadDocument} disabled={isUploading}>
+                {isUploading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isUploading ? 'Uploading...' : 'Upload Document'}
+              </Button>
             </CardFooter>
           </Card>
         </div>
@@ -148,7 +164,11 @@ export default function DocumentsPage() {
                   </TableBody>
                 </Table>
               ) : (
-                <p className="text-sm text-muted-foreground text-center py-8">No documents uploaded yet.</p>
+                <div className="flex flex-col items-center justify-center py-12 text-center">
+                    <FileText className="h-12 w-12 text-muted-foreground" />
+                    <p className="mt-4 text-lg font-medium text-muted-foreground">No documents uploaded yet.</p>
+                    <p className="text-sm text-muted-foreground">Use the form on the left to add a new document.</p>
+                </div>
               )}
             </CardContent>
           </Card>

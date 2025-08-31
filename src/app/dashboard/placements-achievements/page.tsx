@@ -2,7 +2,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { PageHeader } from "@/components/feature/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Briefcase, Trophy } from 'lucide-react';
+import { Briefcase, Loader2, Trophy } from 'lucide-react';
 
 const initialPlacements: { id: number; studentName: string; company: string; logoUrl: string; }[] = [];
 
@@ -20,6 +19,24 @@ const initialAchievements: { id: number; title: string; description: string; }[]
 export default function PlacementsAchievementsPage() {
   const [placements, setPlacements] = useState(initialPlacements);
   const [achievements, setAchievements] = useState(initialAchievements);
+  const [isSavingPlacement, setIsSavingPlacement] = useState(false);
+  const [isSavingAchievement, setIsSavingAchievement] = useState(false);
+
+  const handleSavePlacement = () => {
+    setIsSavingPlacement(true);
+    setTimeout(() => {
+      setIsSavingPlacement(false);
+      // Reset form fields
+    }, 1500);
+  };
+
+  const handleSaveAchievement = () => {
+    setIsSavingAchievement(true);
+    setTimeout(() => {
+      setIsSavingAchievement(false);
+      // Reset form fields
+    }, 1500);
+  };
 
   return (
     <div className="animate-fade-in">
@@ -42,19 +59,22 @@ export default function PlacementsAchievementsPage() {
                 <CardContent className="grid gap-4">
                   <div className="grid gap-2">
                     <Label htmlFor="student-name">Student Name</Label>
-                    <Input id="student-name" placeholder="e.g., Jane Doe" />
+                    <Input id="student-name" placeholder="e.g., Jane Doe" disabled={isSavingPlacement} />
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="company-name">Company Name</Label>
-                    <Input id="company-name" placeholder="e.g., Acme Inc." />
+                    <Input id="company-name" placeholder="e.g., Acme Inc." disabled={isSavingPlacement} />
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="logo">Company Logos</Label>
-                    <Input id="logo" type="file" accept="image/*" multiple />
+                    <Input id="logo" type="file" accept="image/*" multiple disabled={isSavingPlacement} />
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button>Save Placement</Button>
+                  <Button onClick={handleSavePlacement} disabled={isSavingPlacement}>
+                    {isSavingPlacement && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {isSavingPlacement ? 'Saving...' : 'Save Placement'}
+                  </Button>
                 </CardFooter>
               </Card>
             </div>
@@ -79,8 +99,10 @@ export default function PlacementsAchievementsPage() {
                 </div>
               ) : (
                 <Card>
-                    <CardContent className="py-12 text-center">
-                        <p className="text-muted-foreground">No placements to show yet.</p>
+                    <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+                        <Briefcase className="h-12 w-12 text-muted-foreground" />
+                        <p className="mt-4 text-lg font-medium text-muted-foreground">No placements to show yet.</p>
+                        <p className="text-sm text-muted-foreground">Use the form on the left to add one.</p>
                     </CardContent>
                 </Card>
               )}
@@ -97,15 +119,18 @@ export default function PlacementsAchievementsPage() {
                 <CardContent className="grid gap-4">
                   <div className="grid gap-2">
                     <Label htmlFor="ach-title">Title</Label>
-                    <Input id="ach-title" placeholder="e.g., Hackathon Winners" />
+                    <Input id="ach-title" placeholder="e.g., Hackathon Winners" disabled={isSavingAchievement} />
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="ach-desc">Description</Label>
-                    <Textarea id="ach-desc" placeholder="Detail the achievement..." />
+                    <Textarea id="ach-desc" placeholder="Detail the achievement..." disabled={isSavingAchievement} />
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button>Save Achievement</Button>
+                  <Button onClick={handleSaveAchievement} disabled={isSavingAchievement}>
+                    {isSavingAchievement && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {isSavingAchievement ? 'Saving...' : 'Save Achievement'}
+                  </Button>
                 </CardFooter>
               </Card>
             </div>
@@ -124,8 +149,10 @@ export default function PlacementsAchievementsPage() {
                 </div>
               ) : (
                  <Card>
-                    <CardContent className="py-12 text-center">
-                        <p className="text-muted-foreground">No achievements posted yet.</p>
+                    <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+                        <Trophy className="h-12 w-12 text-muted-foreground" />
+                        <p className="mt-4 text-lg font-medium text-muted-foreground">No achievements posted yet.</p>
+                        <p className="text-sm text-muted-foreground">Use the form on the left to add one.</p>
                     </CardContent>
                 </Card>
               )}

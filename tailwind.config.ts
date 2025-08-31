@@ -13,6 +13,7 @@ export default {
       fontFamily: {
         body: ['var(--font-inter)', ...fontFamily.sans],
         headline: ['var(--font-inter)', ...fontFamily.sans],
+        sans: ['var(--font-inter)', ...fontFamily.sans],
         code: ['monospace'],
       },
       colors: {
