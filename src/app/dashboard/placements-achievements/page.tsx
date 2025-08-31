@@ -47,7 +47,7 @@ type Achievement = {
 export default function PlacementsAchievementsPage() {
   const [placements, setPlacements] = useState<Placement[]>([]);
   const [achievements, setAchievements] = useState<Achievement[]>([]);
-  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [logoFile, setLogoFile] = useState<File | null>([]);
   const [isLoadingPlacements, setIsLoadingPlacements] = useState(true);
   const [isLoadingAchievements, setIsLoadingAchievements] = useState(true);
   const [editingPlacement, setEditingPlacement] = useState<Placement | null>(null);
@@ -70,8 +70,8 @@ export default function PlacementsAchievementsPage() {
         const querySnapshot = await getDocs(q);
         const fetchedPlacements: Placement[] = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Placement));
         setPlacements(fetchedPlacements);
-      } catch (error) {
-        toast({ variant: 'destructive', title: 'Error', description: 'Failed to fetch placements.' });
+      } catch (error: any) {
+        toast({ variant: 'destructive', title: 'Error fetching placements', description: error.message });
       } finally {
         setIsLoadingPlacements(false);
       }
@@ -83,8 +83,8 @@ export default function PlacementsAchievementsPage() {
         const querySnapshot = await getDocs(q);
         const fetchedAchievements: Achievement[] = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Achievement));
         setAchievements(fetchedAchievements);
-      } catch (error) {
-        toast({ variant: 'destructive', title: 'Error', description: 'Failed to fetch achievements.' });
+      } catch (error: any) {
+        toast({ variant: 'destructive', title: 'Error fetching achievements', description: error.message });
       } finally {
         setIsLoadingAchievements(false);
       }
@@ -120,9 +120,9 @@ export default function PlacementsAchievementsPage() {
       placementForm.reset();
       setLogoFile(null);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error adding placement:', error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to save placement.' });
+      toast({ variant: 'destructive', title: 'Error adding placement', description: error.message });
     }
   };
   const removePlacement = async (placement: Placement) => {
@@ -133,8 +133,8 @@ export default function PlacementsAchievementsPage() {
       await deleteObject(logoRef);
       setPlacements(prev => prev.filter(p => p.id !== placement.id));
       toast({ title: 'Placement Removed' });
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove placement.' });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error removing placement', description: error.message });
     }
   };
 
@@ -168,9 +168,9 @@ export default function PlacementsAchievementsPage() {
       toast({ title: 'Placement Updated' });
       setIsPlacementModalOpen(false);
       
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error updating placement:", error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to update placement.' });
+      toast({ variant: 'destructive', title: 'Error updating placement', description: error.message });
     }
   }
 
@@ -182,9 +182,9 @@ export default function PlacementsAchievementsPage() {
       setAchievements(prev => [{...data, id: docRef.id }, ...prev]);
       toast({ title: 'Achievement Added', description: `Achievement "${data.title}" added.`});
       achievementForm.reset();
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error adding achievement:', error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to save achievement.' });
+      toast({ variant: 'destructive', title: 'Error saving achievement', description: error.message });
     }
   };
   const removeAchievement = async (achievement: Achievement) => {
@@ -193,8 +193,8 @@ export default function PlacementsAchievementsPage() {
       await deleteDoc(doc(db, 'achievements', achievement.id));
       setAchievements(prev => prev.filter(a => a.id !== achievement.id));
       toast({ title: 'Achievement Removed' });
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove achievement.' });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error removing achievement', description: error.message });
     }
   };
 
@@ -215,8 +215,8 @@ export default function PlacementsAchievementsPage() {
       toast({ title: 'Achievement Updated' });
       setIsAchievementModalOpen(false);
       
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to update achievement.' });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error updating achievement', description: error.message });
     }
   }
 
@@ -277,7 +277,11 @@ export default function PlacementsAchievementsPage() {
               </div>
               <div className="lg:col-span-2">
                 <h2 className="text-xl font-bold mb-4 font-headline">Recent Placements</h2>
-                {isLoadingPlacements ? <p>Loading placements...</p> : placements.length > 0 ? (
+                {isLoadingPlacements ? (
+                  <div className="flex justify-center items-center py-12">
+                    <Loader2 className="h-8 w-8 animate-spin text-muted-foreground"/>
+                  </div>
+                ) : placements.length > 0 ? (
                   <div className="grid gap-4 sm:grid-cols-2">
                     {placements.map(p => (
                       <Card key={p.id} className="group">
@@ -345,7 +349,11 @@ export default function PlacementsAchievementsPage() {
               </div>
               <div className="lg:col-span-2">
                 <h2 className="text-xl font-bold mb-4 font-headline">Department Achievements</h2>
-                {isLoadingAchievements ? <p>Loading achievements...</p> : achievements.length > 0 ? (
+                {isLoadingAchievements ? (
+                    <div className="flex justify-center items-center py-12">
+                        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground"/>
+                    </div>
+                ) : achievements.length > 0 ? (
                   <div className="space-y-4">
                     {achievements.map(a => (
                       <Card key={a.id} className="group">
@@ -444,5 +452,3 @@ export default function PlacementsAchievementsPage() {
     </>
   );
 }
-
-    

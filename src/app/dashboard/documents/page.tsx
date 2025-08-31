@@ -73,9 +73,9 @@ export default function DocumentsPage() {
           } as Document
         });
         setDocuments(fetchedDocs);
-      } catch (error) {
+      } catch (error: any) {
         console.error("Error fetching documents: ", error);
-        toast({ variant: 'destructive', title: 'Error', description: 'Failed to fetch documents.' });
+        toast({ variant: 'destructive', title: 'Error fetching documents', description: error.message });
       } finally {
         setIsLoading(false);
       }
@@ -144,9 +144,9 @@ export default function DocumentsPage() {
       setDocFile(null);
       setGalleryFiles([]);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error uploading document:', error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to upload document.' });
+      toast({ variant: 'destructive', title: 'Error uploading document', description: error.message });
     }
   };
 
@@ -164,9 +164,9 @@ export default function DocumentsPage() {
 
       setDocuments(prev => prev.filter(d => d.id !== docToRemove.id));
       toast({ title: 'Document Removed' });
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error removing document: ", error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove document.' });
+      toast({ variant: 'destructive', title: 'Error removing document', description: error.message });
     }
   }
   
@@ -206,9 +206,9 @@ export default function DocumentsPage() {
         setEditingDocument(updatedDoc);
         setDocuments(prev => prev.map(d => d.id === editingDocument.id ? updatedDoc : d));
         toast({ title: 'Image Removed' });
-    } catch (error) {
+    } catch (error: any) {
         console.error("Error removing existing gallery image: ", error);
-        toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove image.' });
+        toast({ variant: 'destructive', title: 'Error removing image', description: error.message });
     }
   }
 
@@ -239,9 +239,9 @@ export default function DocumentsPage() {
       toast({ title: 'Document Updated', description: `"${data.title}" has been updated.`});
       setIsEditModalOpen(false);
 
-    } catch(e) {
-      console.error("Error updating document: ", e);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to update document.' });
+    } catch(error: any) {
+      console.error("Error updating document: ", error);
+      toast({ variant: 'destructive', title: 'Error updating document', description: error.message });
     }
   }
 
@@ -307,7 +307,11 @@ export default function DocumentsPage() {
                 <CardTitle className="font-headline">Uploaded Documents</CardTitle>
               </CardHeader>
               <CardContent>
-                {isLoading ? <p>Loading documents...</p> : documents.length > 0 ? (
+                {isLoading ? (
+                    <div className="flex justify-center items-center py-12">
+                        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground"/>
+                    </div>
+                ) : documents.length > 0 ? (
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -436,5 +440,3 @@ export default function DocumentsPage() {
     </>
   );
 }
-
-    

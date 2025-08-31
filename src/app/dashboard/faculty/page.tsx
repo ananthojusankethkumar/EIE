@@ -6,7 +6,7 @@ export default function FacultyPage() {
     <div className="animate-fade-in">
       <PageHeader
         title="Faculty Management"
-        description="Add, edit, and remove faculty profiles. Use the form to add a new member."
+        description="Add, edit, and remove faculty profiles."
       />
       <FacultyManagement />
     </div>

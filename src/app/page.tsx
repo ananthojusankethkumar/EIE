@@ -31,12 +31,12 @@ export default function LoginPage() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/dashboard');
-    } catch (error) {
+    } catch (error: any) {
       console.error("Login failed:", error);
       toast({
         variant: 'destructive',
         title: 'Login Failed',
-        description: 'Please check your email and password.',
+        description: error.message,
       });
     } finally {
       setIsLoading(false);

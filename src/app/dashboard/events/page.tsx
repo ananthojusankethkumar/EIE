@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { db, storage } from '@/lib/firebase';
 import { collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy, updateDoc } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL, deleteObject, uploadString } from 'firebase/storage';
+import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -78,9 +78,9 @@ export default function EventsPage() {
           } as Event);
         });
         setEvents(fetchedEvents);
-      } catch (error) {
+      } catch (error: any) {
         console.error('Error fetching events:', error);
-        toast({ variant: 'destructive', title: 'Error', description: 'Failed to fetch events.' });
+        toast({ variant: 'destructive', title: 'Error fetching events', description: error.message });
       } finally {
         setIsLoading(false);
       }
@@ -123,9 +123,9 @@ export default function EventsPage() {
         setEditingEvent(updatedEvent);
         setEvents(prev => prev.map(e => e.id === editingEvent.id ? updatedEvent : e));
         toast({ title: 'Image Removed' });
-    } catch (error) {
+    } catch (error: any) {
         console.error("Error removing existing gallery image: ", error);
-        toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove image.' });
+        toast({ variant: 'destructive', title: 'Error removing image', description: error.message });
     }
   }
 
@@ -191,9 +191,9 @@ export default function EventsPage() {
       setPosterFile(null);
       setGalleryFiles([]);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error adding event:', error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to add event.' });
+      toast({ variant: 'destructive', title: 'Error adding event', description: error.message });
     }
   };
 
@@ -242,9 +242,9 @@ export default function EventsPage() {
         setIsEditModalOpen(false);
         setEditingEvent(null);
 
-    } catch(error) {
+    } catch(error: any) {
         console.error("Error updating event: ", error);
-        toast({ variant: "destructive", title: "Update Failed", description: "Could not update the event." });
+        toast({ variant: "destructive", title: "Update Failed", description: error.message });
     }
   };
   
@@ -267,9 +267,9 @@ export default function EventsPage() {
       
       setEvents(prev => prev.filter(e => e.id !== event.id));
       toast({ title: 'Event Removed', description: `${event.title} has been deleted.` });
-    } catch (error) {
+    } catch (error: any) {
        console.error('Error removing event:', error);
-       toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove event.' });
+       toast({ variant: 'destructive', title: 'Error removing event', description: error.message });
     }
   };
 
@@ -573,5 +573,3 @@ export default function EventsPage() {
     </>
   );
 }
-
-    

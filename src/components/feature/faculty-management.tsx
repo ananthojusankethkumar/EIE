@@ -87,12 +87,12 @@ export function FacultyManagement() {
           faculty.push({ id: doc.id, ...(doc.data() as Omit<FacultyMember, 'id'>) });
         });
         setFacultyList(faculty);
-      } catch (error) {
+      } catch (error: any) {
         console.error('Error fetching faculty:', error);
         toast({
           variant: 'destructive',
-          title: 'Error',
-          description: 'Failed to fetch faculty members.',
+          title: 'Error fetching faculty',
+          description: error.message,
         });
       } finally {
         setIsLoading(false);
@@ -119,9 +119,9 @@ export function FacultyManagement() {
         const result = await generateCircularProfilePicture({ photoDataUri });
         targetForm.setValue('profilePictureUrl', result.circularPhotoDataUri, { shouldValidate: true });
         toast({ title: 'Success', description: 'Circular profile picture generated.' });
-      } catch (error) {
+      } catch (error: any) {
         console.error('Error generating profile picture:', error);
-        toast({ variant: 'destructive', title: 'Error', description: 'Failed to generate profile picture.' });
+        toast({ variant: 'destructive', title: 'Error generating profile picture', description: error.message });
       } finally {
         setIsGenerating(false);
       }
@@ -154,9 +154,9 @@ export function FacultyManagement() {
       toast({ title: 'Faculty Added', description: `${data.fullName} has been added.` });
       form.reset();
       form.setValue('profilePictureUrl', '');
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error adding faculty:', error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to add faculty member.' });
+      toast({ variant: 'destructive', title: 'Error adding faculty', description: error.message });
     }
   };
   
@@ -194,9 +194,9 @@ export function FacultyManagement() {
       setIsEditModalOpen(false);
       setEditingFaculty(null);
 
-    } catch (error) {
+    } catch (error: any) {
        console.error('Error updating faculty:', error);
-       toast({ variant: 'destructive', title: 'Error', description: 'Failed to update faculty member.' });
+       toast({ variant: 'destructive', title: 'Error updating faculty', description: error.message });
     }
   };
 
@@ -211,9 +211,9 @@ export function FacultyManagement() {
       }
       setFacultyList((prev) => prev.filter((f) => f.id !== faculty.id));
       toast({ title: 'Faculty Removed', description: `${faculty.fullName} was removed.` });
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error removing faculty:', error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove faculty member.' });
+      toast({ variant: 'destructive', title: 'Error removing faculty', description: error.message });
     }
   };
 
@@ -426,5 +426,3 @@ export function FacultyManagement() {
     </>
   );
 }
-
-    

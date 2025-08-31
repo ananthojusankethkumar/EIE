@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { db, storage } from '@/lib/firebase';
 import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL, deleteObject, listAll } from 'firebase/storage';
+import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 
 import Image from 'next/image';
 import { PageHeader } from "@/components/feature/page-header";
@@ -41,9 +41,9 @@ export default function ClubsPage() {
           setContent(data.content || '');
           setImages(data.images || []);
         }
-      } catch (error) {
+      } catch (error: any) {
         console.error("Error fetching clubs page data: ", error);
-        toast({ variant: 'destructive', title: 'Error', description: 'Could not load page data.' });
+        toast({ variant: 'destructive', title: 'Error fetching content', description: error.message });
       } finally {
         setIsLoading(false);
       }
@@ -78,9 +78,9 @@ export default function ClubsPage() {
       setImages(updatedImages);
       toast({ title: 'Image Removed' });
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error removing image: ", error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove image.' });
+      toast({ variant: 'destructive', title: 'Error removing image', description: error.message });
     }
   }
 
@@ -119,9 +119,9 @@ export default function ClubsPage() {
       setImages(allImages);
       setNewImageFiles([]);
       toast({ title: 'Success', description: 'Page content has been saved.' });
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error saving clubs page data: ", error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to save changes.' });
+      toast({ variant: 'destructive', title: 'Error saving changes', description: error.message });
     } finally {
       setIsSaving(false);
     }
@@ -141,9 +141,8 @@ export default function ClubsPage() {
             <CardTitle className="font-headline">Manage Page Content</CardTitle>
             <CardDescription>Use the editor to update text and upload images for the photo gallery.</CardDescription>
           </CardHeader>
-          <CardContent>
-            <Loader2 className="mx-auto h-12 w-12 animate-spin text-muted-foreground" />
-            <p className="text-center text-muted-foreground mt-4">Loading content...</p>
+          <CardContent className="flex justify-center items-center p-12">
+            <Loader2 className="h-12 w-12 animate-spin text-muted-foreground" />
           </CardContent>
         </Card>
       </div>
@@ -210,4 +209,3 @@ export default function ClubsPage() {
     </div>
   );
 }
-
