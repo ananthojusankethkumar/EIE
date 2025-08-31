@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from "next/link";
@@ -53,7 +54,7 @@ export default function DashboardLayout({
         <SidebarHeader className="border-b">
           <div className="flex items-center gap-2">
             <EIELogo className="size-6 text-primary" />
-            <h1 className="text-lg font-semibold font-headline">EIE Content Hub</h1>
+            <h1 className="text-lg font-semibold font-headline">Electronic Instrumentation Engineering</h1>
             <div className="flex-1" />
             <SidebarTrigger />
           </div>

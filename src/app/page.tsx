@@ -1,3 +1,4 @@
+
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import {
@@ -19,7 +20,7 @@ export default function LoginPage() {
           <div className="flex justify-center items-center mb-4">
             <EIELogo className="h-10 w-10 text-primary" />
           </div>
-          <CardTitle className="text-2xl font-headline">EIE Content Hub</CardTitle>
+          <CardTitle className="text-2xl font-headline">Electronic Instrumentation Engineering</CardTitle>
           <CardDescription>Admin Portal Login</CardDescription>
         </CardHeader>
         <CardContent>
