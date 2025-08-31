@@ -2,7 +2,11 @@
 'use client';
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import React, { useState, useEffect } from 'react';
+import { getAuth, onAuthStateChanged, signOut, User } from 'firebase/auth';
+import { app } from '@/lib/firebase';
+
 import {
   Briefcase,
   Calendar,
@@ -10,8 +14,6 @@ import {
   Group,
   LayoutDashboard,
   LogOut,
-  Settings,
-  Trophy,
   Users,
 } from "lucide-react";
 
@@ -28,9 +30,9 @@ import {
   SidebarTrigger,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { EIELogo } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { Loader2 } from "lucide-react";
 
 const menuItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -47,6 +49,35 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const auth = getAuth(app);
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setUser(user);
+        setIsLoading(false);
+      } else {
+        router.push('/');
+      }
+    });
+    return () => unsubscribe();
+  }, [auth, router]);
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.push('/');
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader2 className="h-16 w-16 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <SidebarProvider>
@@ -78,18 +109,16 @@ export default function DashboardLayout({
         <SidebarFooter className="border-t">
           <div className="flex items-center gap-2">
              <Avatar className="h-8 w-8">
-              <AvatarImage src="https://picsum.photos/100" data-ai-hint="person" alt="Admin" />
-              <AvatarFallback>AD</AvatarFallback>
+              <AvatarImage src={user?.photoURL || "https://picsum.photos/100"} data-ai-hint="person" alt="Admin" />
+              <AvatarFallback>{user?.email?.charAt(0).toUpperCase() || 'A'}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
               <span className="text-sm font-medium">Admin</span>
-              <span className="text-xs text-muted-foreground">admin@eie.com</span>
+              <span className="text-xs text-muted-foreground">{user?.email}</span>
             </div>
             <div className="flex-1" />
-            <Button variant="ghost" size="icon" asChild>
-                <Link href="/">
-                    <LogOut />
-                </Link>
+            <Button variant="ghost" size="icon" onClick={handleLogout}>
+                <LogOut />
             </Button>
           </div>
         </SidebarFooter>
