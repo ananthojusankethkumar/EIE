@@ -1,11 +1,14 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { generateCircularProfilePicture } from '@/ai/flows/generate-circular-profile-picture';
+import { db, storage } from '@/lib/firebase';
+import { collection, addDoc, getDocs, deleteDoc, doc } from 'firebase/firestore';
+import { ref, uploadString, getDownloadURL, deleteObject } from 'firebase/storage';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -33,19 +36,19 @@ import { AvatarFallback } from '@radix-ui/react-avatar';
 const facultySchema = z.object({
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
   position: z.string().min(3, 'Position must be at least 3 characters.'),
-  profilePictureUrl: z.string().url('A valid image URL is required.'),
+  profilePictureUrl: z.string().min(1, 'Profile picture is required.'), // Changed to min(1) to ensure it's not empty
 });
 
 type FacultyFormValues = z.infer<typeof facultySchema>;
 
 type FacultyMember = {
-  id: number;
+  id: string;
+  profilePictureStoragePath?: string;
 } & FacultyFormValues;
 
-const initialFaculty: FacultyMember[] = [];
-
 export function FacultyManagement() {
-  const [facultyList, setFacultyList] = useState<FacultyMember[]>(initialFaculty);
+  const [facultyList, setFacultyList] = useState<FacultyMember[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
 
@@ -57,6 +60,29 @@ export function FacultyManagement() {
       profilePictureUrl: '',
     },
   });
+
+  useEffect(() => {
+    const fetchFaculty = async () => {
+      try {
+        const querySnapshot = await getDocs(collection(db, 'faculty'));
+        const faculty: FacultyMember[] = [];
+        querySnapshot.forEach((doc) => {
+          faculty.push({ id: doc.id, ...(doc.data() as Omit<FacultyMember, 'id'>) });
+        });
+        setFacultyList(faculty);
+      } catch (error) {
+        console.error('Error fetching faculty:', error);
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Failed to fetch faculty members.',
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchFaculty();
+  }, [toast]);
 
   const profilePictureUrl = form.watch('profilePictureUrl');
 
@@ -84,14 +110,49 @@ export function FacultyManagement() {
     };
   };
 
-  const onSubmit = (data: FacultyFormValues) => {
-    const newFaculty: FacultyMember = {
-      id: Date.now(),
-      ...data,
-    };
-    setFacultyList((prev) => [newFaculty, ...prev]);
-    toast({ title: 'Faculty Added', description: `${data.fullName} has been added to the list.` });
-    form.reset();
+  const onSubmit = async (data: FacultyFormValues) => {
+    try {
+      const isDataUrl = data.profilePictureUrl.startsWith('data:image');
+      let finalImageUrl = data.profilePictureUrl;
+      let storagePath = '';
+
+      if (isDataUrl) {
+        const storageRef = ref(storage, `faculty-pictures/${Date.now()}-${data.fullName.replace(/\s+/g, '-')}`);
+        storagePath = storageRef.fullPath;
+        const uploadResult = await uploadString(storageRef, data.profilePictureUrl, 'data_url');
+        finalImageUrl = await getDownloadURL(uploadResult.ref);
+      }
+
+      const docRef = await addDoc(collection(db, 'faculty'), {
+        fullName: data.fullName,
+        position: data.position,
+        profilePictureUrl: finalImageUrl,
+        profilePictureStoragePath: storagePath,
+      });
+
+      setFacultyList((prev) => [{ ...data, id: docRef.id, profilePictureUrl: finalImageUrl }, ...prev]);
+      toast({ title: 'Faculty Added', description: `${data.fullName} has been added.` });
+      form.reset();
+      form.setValue('profilePictureUrl', '');
+    } catch (error) {
+      console.error('Error adding faculty:', error);
+      toast({ variant: 'destructive', title: 'Error', description: 'Failed to add faculty member.' });
+    }
+  };
+
+  const removeFaculty = async (faculty: FacultyMember) => {
+    try {
+      await deleteDoc(doc(db, 'faculty', faculty.id));
+      if (faculty.profilePictureStoragePath) {
+        const imageRef = ref(storage, faculty.profilePictureStoragePath);
+        await deleteObject(imageRef);
+      }
+      setFacultyList((prev) => prev.filter((f) => f.id !== faculty.id));
+      toast({ title: 'Faculty Removed', description: `${faculty.fullName} was removed.` });
+    } catch (error) {
+      console.error('Error removing faculty:', error);
+      toast({ variant: 'destructive', title: 'Error', description: 'Failed to remove faculty member.' });
+    }
   };
 
   const isSubmitting = form.formState.isSubmitting;
@@ -167,7 +228,19 @@ export function FacultyManagement() {
       </div>
       <div className="lg:col-span-2 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
         <h2 className="text-xl font-bold mb-4 font-headline">Current Faculty</h2>
-        {facultyList.length > 0 ? (
+        {isLoading ? (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {[...Array(3)].map((_, i) => (
+                    <Card key={i}>
+                        <CardContent className="pt-6 flex flex-col items-center text-center">
+                            <Avatar className="h-24 w-24 mb-4 bg-muted" />
+                            <div className="h-5 w-3/4 mb-2 bg-muted rounded-md" />
+                            <div className="h-4 w-1/2 bg-muted rounded-md" />
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        ) : facultyList.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {facultyList.map((faculty) => (
               <Card key={faculty.id} className="group">
@@ -180,10 +253,7 @@ export function FacultyManagement() {
                   <p className="text-sm text-muted-foreground">{faculty.position}</p>
                 </CardContent>
                 <CardFooter className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button variant="outline" size="sm" onClick={() => {
-                    setFacultyList(prev => prev.filter(f => f.id !== faculty.id));
-                    toast({title: "Faculty Removed", description: `${faculty.fullName} was removed.`});
-                  }}>
+                  <Button variant="outline" size="sm" onClick={() => removeFaculty(faculty)}>
                     <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Delete</span>
                   </Button>
