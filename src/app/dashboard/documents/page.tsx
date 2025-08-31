@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { db, storage } from '@/lib/firebase';
-import { collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy, updateDoc } from 'firebase/firestore';
+import { collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy, updateDoc, Timestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 
 import Image from 'next/image';
@@ -71,7 +71,7 @@ export default function DocumentsPage() {
           return {
             id: doc.id,
             ...data,
-            uploadDate: data.uploadDate.toDate(),
+            uploadDate: (data.uploadDate as Timestamp).toDate(),
           } as Document
         });
         if (isMounted) {
@@ -93,7 +93,7 @@ export default function DocumentsPage() {
     return () => {
         isMounted = false;
     }
-  }, [toast]);
+  }, []);
 
   const handleDocFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => { if (e.target.files?.[0]) setDocFile(e.target.files[0]); };
   const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => { if (e.target.files) setGalleryFiles(prev => [...prev, ...Array.from(e.target.files!)]); };
@@ -145,7 +145,7 @@ export default function DocumentsPage() {
         fileUrl,
         fileStoragePath: docStorageRef.fullPath,
         fileType: fileExtension,
-        uploadDate: new Date(), // Use local date for immediate UI update
+        uploadDate: new Date(), // Use local date for immediate UI update, server time is source of truth
         galleryUrls,
         galleryStoragePaths,
       };

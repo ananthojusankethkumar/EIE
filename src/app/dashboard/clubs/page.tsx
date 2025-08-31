@@ -61,7 +61,7 @@ export default function ClubsPage() {
     return () => {
         isMounted = false;
     };
-  }, [toast]);
+  }, []);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {

@@ -6,7 +6,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { db, storage } from '@/lib/firebase';
-import { collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy, updateDoc } from 'firebase/firestore';
+import { collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy, updateDoc, Timestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 
 import { Button } from "@/components/ui/button";
@@ -75,7 +75,7 @@ export default function EventsPage() {
             return {
                 id: doc.id,
                 ...data,
-                date: data.date.toDate(),
+                date: (data.date as Timestamp).toDate(),
             } as Event;
         });
 
@@ -98,7 +98,7 @@ export default function EventsPage() {
     return () => {
         isMounted = false;
     }
-  }, [toast]);
+  }, []);
 
   // ADD FORM handlers
   const handlePosterUpload = (e: React.ChangeEvent<HTMLInputElement>) => e.target.files?.[0] && setPosterFile(e.target.files[0]);

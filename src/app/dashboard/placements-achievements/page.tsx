@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { db, storage } from '@/lib/firebase';
-import { collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy, updateDoc } from 'firebase/firestore';
+import { collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp, query, orderBy, updateDoc, Timestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 
 import { PageHeader } from "@/components/feature/page-header";
@@ -39,10 +39,12 @@ type Placement = {
   id: string;
   logoUrl: string;
   logoStoragePath: string;
+  createdAt: Date;
 } & PlacementFormValues;
 
 type Achievement = {
   id: string;
+  createdAt: Date;
 } & AchievementFormValues;
 
 export default function PlacementsAchievementsPage() {
@@ -72,7 +74,7 @@ export default function PlacementsAchievementsPage() {
       try {
         const q = query(collection(db, 'placements'), orderBy('createdAt', 'desc'));
         const querySnapshot = await getDocs(q);
-        const fetchedPlacements: Placement[] = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Placement));
+        const fetchedPlacements: Placement[] = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data(), createdAt: (doc.data().createdAt as Timestamp).toDate() } as Placement));
         if(isMounted) {
             setPlacements(fetchedPlacements);
         }
@@ -92,7 +94,7 @@ export default function PlacementsAchievementsPage() {
       try {
         const q = query(collection(db, 'achievements'), orderBy('createdAt', 'desc'));
         const querySnapshot = await getDocs(q);
-        const fetchedAchievements: Achievement[] = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Achievement));
+        const fetchedAchievements: Achievement[] = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data(), createdAt: (doc.data().createdAt as Timestamp).toDate() } as Achievement));
         if(isMounted) {
             setAchievements(fetchedAchievements);
         }
@@ -113,7 +115,7 @@ export default function PlacementsAchievementsPage() {
     return () => {
         isMounted = false;
     }
-  }, [toast]);
+  }, []);
 
   // Add Placement
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => { if (e.target.files?.[0]) setLogoFile(e.target.files[0]); };
@@ -199,7 +201,8 @@ export default function PlacementsAchievementsPage() {
   const handleSaveAchievement = async (data: AchievementFormValues) => {
     try {
       const docRef = await addDoc(collection(db, 'achievements'), { ...data, createdAt: serverTimestamp() });
-      setAchievements(prev => [{...data, id: docRef.id, createdAt: new Date() }, ...prev]);
+      const newAchievement = { ...data, id: docRef.id, createdAt: new Date() };
+      setAchievements(prev => [newAchievement, ...prev]);
       toast({ title: 'Achievement Added', description: `Achievement "${data.title}" added.`});
       achievementForm.reset();
     } catch (error: any) {

@@ -13,7 +13,6 @@ export default {
     extend: {
       fontFamily: {
         sans: ['var(--font-inter)', ...fontFamily.sans],
-        code: ['monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
