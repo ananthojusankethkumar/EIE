@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -24,10 +25,11 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarImage } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Trash2, UserPlus } from 'lucide-react';
 import Image from 'next/image';
+import { AvatarFallback } from '@radix-ui/react-avatar';
 
 const facultySchema = z.object({
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
@@ -41,11 +43,7 @@ type FacultyMember = {
   id: number;
 } & FacultyFormValues;
 
-const initialFaculty: FacultyMember[] = [
-  { id: 1, fullName: 'Dr. Evelyn Reed', position: 'Professor & Head of Department', profilePictureUrl: 'https://picsum.photos/id/1027/100/100' },
-  { id: 2, fullName: 'Dr. Marcus Chen', position: 'Associate Professor', profilePictureUrl: 'https://picsum.photos/id/1005/100/100' },
-  { id: 3, fullName: 'Dr. Lena Petrova', position: 'Assistant Professor', profilePictureUrl: 'https://picsum.photos/id/1025/100/100' },
-];
+const initialFaculty: FacultyMember[] = [];
 
 export function FacultyManagement() {
   const [facultyList, setFacultyList] = useState<FacultyMember[]>(initialFaculty);
@@ -121,7 +119,7 @@ export function FacultyManagement() {
                       <FormControl>
                         <div className="flex items-center gap-4">
                           <Avatar className="h-20 w-20">
-                            {profilePictureUrl && <AvatarImage src={profilePictureUrl} data-ai-hint="person portrait" />}
+                            {profilePictureUrl ? <AvatarImage src={profilePictureUrl} data-ai-hint="person portrait" /> : null}
                             <AvatarFallback>
                               {isGenerating ? <Loader2 className="animate-spin" /> : <UserPlus />}
                             </AvatarFallback>
@@ -171,29 +169,37 @@ export function FacultyManagement() {
       </div>
       <div className="lg:col-span-2">
         <h2 className="text-xl font-bold mb-4 font-headline">Current Faculty</h2>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {facultyList.map((faculty) => (
-            <Card key={faculty.id} className="group">
-              <CardContent className="pt-6 flex flex-col items-center text-center">
-                 <Avatar className="h-24 w-24 mb-4">
-                   <AvatarImage src={faculty.profilePictureUrl} data-ai-hint="person portrait" />
-                   <AvatarFallback>{faculty.fullName.charAt(0)}</AvatarFallback>
-                 </Avatar>
-                 <p className="font-semibold">{faculty.fullName}</p>
-                 <p className="text-sm text-muted-foreground">{faculty.position}</p>
+        {facultyList.length > 0 ? (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {facultyList.map((faculty) => (
+              <Card key={faculty.id} className="group">
+                <CardContent className="pt-6 flex flex-col items-center text-center">
+                  <Avatar className="h-24 w-24 mb-4">
+                    <AvatarImage src={faculty.profilePictureUrl} data-ai-hint="person portrait" />
+                    <AvatarFallback>{faculty.fullName.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <p className="font-semibold">{faculty.fullName}</p>
+                  <p className="text-sm text-muted-foreground">{faculty.position}</p>
+                </CardContent>
+                <CardFooter className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Button variant="outline" size="sm" onClick={() => {
+                    setFacultyList(prev => prev.filter(f => f.id !== faculty.id));
+                    toast({title: "Faculty Removed", description: `${faculty.fullName} was removed.`});
+                  }}>
+                    <Trash2 className="h-4 w-4" />
+                    <span className="sr-only">Delete</span>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <Card>
+              <CardContent className="py-12 text-center">
+                  <p className="text-muted-foreground">No faculty members added yet.</p>
               </CardContent>
-              <CardFooter className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                <Button variant="outline" size="sm" onClick={() => {
-                  setFacultyList(prev => prev.filter(f => f.id !== faculty.id));
-                  toast({title: "Faculty Removed", description: `${faculty.fullName} was removed.`});
-                }}>
-                  <Trash2 className="h-4 w-4" />
-                  <span className="sr-only">Delete</span>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+          </Card>
+        )}
       </div>
     </div>
   );

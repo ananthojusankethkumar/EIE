@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -27,35 +28,7 @@ type Event = {
   galleryUrls: string[];
 };
 
-const initialEvents: Event[] = [
-  {
-    id: 1,
-    title: 'Workshop on AI in Healthcare',
-    date: new Date('2025-09-15'),
-    time: '10:00',
-    venue: 'Seminar Hall A',
-    description: 'A deep dive into the applications of artificial intelligence in modern medicine.',
-    posterUrl: 'https://picsum.photos/800/600?random=1',
-    galleryUrls: [
-      'https://picsum.photos/seed/event1-1/800/600',
-      'https://picsum.photos/seed/event1-2/800/600',
-      'https://picsum.photos/seed/event1-3/800/600',
-    ],
-  },
-  {
-    id: 2,
-    title: 'Annual Tech Symposium 2025',
-    date: new Date('2025-10-20'),
-    time: '09:00',
-    venue: 'Main Auditorium',
-    description: 'Featuring keynote speakers from top tech companies and student project showcases.',
-    posterUrl: 'https://picsum.photos/800/600?random=2',
-    galleryUrls: [
-      'https://picsum.photos/seed/event2-1/800/600',
-      'https://picsum.photos/seed/event2-2/800/600',
-    ],
-  },
-];
+const initialEvents: Event[] = [];
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>(initialEvents);
@@ -156,73 +129,81 @@ export default function EventsPage() {
         </div>
         <div className="lg:col-span-2 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
           <h2 className="text-xl font-bold mb-4 font-headline">Upcoming Events</h2>
-          <div className="grid gap-6">
-            {events.map((event) => (
-              <Card key={event.id} className="overflow-hidden">
-                <div className="grid md:grid-cols-3">
-                  <div className="md:col-span-1">
-                    <Image
-                      src={event.posterUrl}
-                      alt={event.title}
-                      width={800}
-                      height={600}
-                      data-ai-hint="event poster"
-                      className="object-cover h-full w-full"
-                    />
+          {events.length > 0 ? (
+            <div className="grid gap-6">
+              {events.map((event) => (
+                <Card key={event.id} className="overflow-hidden">
+                  <div className="grid md:grid-cols-3">
+                    <div className="md:col-span-1">
+                      <Image
+                        src={event.posterUrl}
+                        alt={event.title}
+                        width={800}
+                        height={600}
+                        data-ai-hint="event poster"
+                        className="object-cover h-full w-full"
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <CardHeader>
+                        <CardTitle className="font-headline">{event.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="grid gap-2 text-sm">
+                        <div className="flex items-center gap-2">
+                          <CalendarIcon className="h-4 w-4 text-muted-foreground" />
+                          <span>{format(event.date, "MMMM d, yyyy")}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-4 w-4 text-muted-foreground" />
+                          <span>{event.time}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <MapPin className="h-4 w-4 text-muted-foreground" />
+                          <span>{event.venue}</span>
+                        </div>
+                        <p className="text-muted-foreground mt-2">{event.description}</p>
+                      </CardContent>
+                      <CardFooter className="gap-2">
+                          <Button variant="outline" size="sm">Edit</Button>
+                          {event.galleryUrls.length > 0 && (
+                            <Dialog>
+                              <DialogTrigger asChild>
+                                <Button variant="secondary" size="sm">
+                                  <GalleryHorizontal className="mr-2 h-4 w-4" />
+                                  View Gallery
+                                </Button>
+                              </DialogTrigger>
+                              <DialogContent className="max-w-3xl">
+                                <DialogHeader>
+                                  <DialogTitle>{event.title} - Photo Gallery</DialogTitle>
+                                </DialogHeader>
+                                <Carousel className="w-full">
+                                  <CarouselContent>
+                                    {event.galleryUrls.map((url, index) => (
+                                      <CarouselItem key={index}>
+                                        <Image src={url} alt={`Gallery image ${index + 1}`} width={1200} height={800} data-ai-hint="event photo" className="rounded-md object-contain" />
+                                      </CarouselItem>
+                                    ))}
+                                  </CarouselContent>
+                                  <CarouselPrevious />
+                                  <CarouselNext />
+                                </Carousel>
+                              </DialogContent>
+                            </Dialog>
+                          )}
+                      </CardFooter>
+                    </div>
                   </div>
-                  <div className="md:col-span-2">
-                    <CardHeader>
-                      <CardTitle className="font-headline">{event.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="grid gap-2 text-sm">
-                      <div className="flex items-center gap-2">
-                        <CalendarIcon className="h-4 w-4 text-muted-foreground" />
-                        <span>{format(event.date, "MMMM d, yyyy")}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Clock className="h-4 w-4 text-muted-foreground" />
-                        <span>{event.time}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-muted-foreground" />
-                        <span>{event.venue}</span>
-                      </div>
-                      <p className="text-muted-foreground mt-2">{event.description}</p>
-                    </CardContent>
-                    <CardFooter className="gap-2">
-                        <Button variant="outline" size="sm">Edit</Button>
-                        {event.galleryUrls.length > 0 && (
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <Button variant="secondary" size="sm">
-                                <GalleryHorizontal className="mr-2 h-4 w-4" />
-                                View Gallery
-                              </Button>
-                            </DialogTrigger>
-                            <DialogContent className="max-w-3xl">
-                              <DialogHeader>
-                                <DialogTitle>{event.title} - Photo Gallery</DialogTitle>
-                              </DialogHeader>
-                              <Carousel className="w-full">
-                                <CarouselContent>
-                                  {event.galleryUrls.map((url, index) => (
-                                    <CarouselItem key={index}>
-                                      <Image src={url} alt={`Gallery image ${index + 1}`} width={1200} height={800} data-ai-hint="event photo" className="rounded-md object-contain" />
-                                    </CarouselItem>
-                                  ))}
-                                </CarouselContent>
-                                <CarouselPrevious />
-                                <CarouselNext />
-                              </Carousel>
-                            </DialogContent>
-                          </Dialog>
-                        )}
-                    </CardFooter>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
+                </Card>
+              ))}
+            </div>
+          ) : (
+             <Card>
+                <CardContent className="py-12 text-center">
+                    <p className="text-muted-foreground">No upcoming events. Add one to get started!</p>
+                </CardContent>
+            </Card>
+          )}
         </div>
       </div>
     </div>

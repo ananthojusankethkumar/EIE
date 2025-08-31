@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -12,16 +13,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Briefcase, Trophy } from 'lucide-react';
 
-const initialPlacements = [
-  { id: 1, studentName: 'Rohan Sharma', company: 'TechCorp', logoUrl: 'https://picsum.photos/seed/1/100/50' },
-  { id: 2, studentName: 'Priya Patel', company: 'InnovateIO', logoUrl: 'https://picsum.photos/seed/2/100/50' },
-  { id: 3, studentName: 'Ankit Singh', company: 'DataWave', logoUrl: 'https://picsum.photos/seed/3/100/50' },
-];
+const initialPlacements: { id: number; studentName: string; company: string; logoUrl: string; }[] = [];
 
-const initialAchievements = [
-    { id: 1, title: 'National Robotics Contest Winner', description: 'Our 3rd year students won the first prize at the National Level Robotics Competition.'},
-    { id: 2, title: 'Research Paper Published in IEEE', description: 'Dr. Marcus Chen published a paper on "Next-Gen Wireless Networks".'},
-]
+const initialAchievements: { id: number; title: string; description: string; }[] = [];
 
 export default function PlacementsAchievementsPage() {
   const [placements, setPlacements] = useState(initialPlacements);
@@ -66,22 +60,30 @@ export default function PlacementsAchievementsPage() {
             </div>
             <div className="lg:col-span-2">
               <h2 className="text-xl font-bold mb-4 font-headline">Recent Placements</h2>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {placements.map(p => (
-                  <Card key={p.id}>
-                    <CardContent className="pt-6 flex items-center gap-4">
-                      <Avatar className="h-12 w-12 rounded-sm">
-                        <AvatarImage src={p.logoUrl} data-ai-hint="company logo" alt={p.company} className="object-contain" />
-                        <AvatarFallback>{p.company.slice(0,2)}</AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <p className="font-semibold">{p.studentName}</p>
-                        <p className="text-sm text-muted-foreground">{p.company}</p>
-                      </div>
+              {placements.length > 0 ? (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {placements.map(p => (
+                    <Card key={p.id}>
+                      <CardContent className="pt-6 flex items-center gap-4">
+                        <Avatar className="h-12 w-12 rounded-sm">
+                          <AvatarImage src={p.logoUrl} data-ai-hint="company logo" alt={p.company} className="object-contain" />
+                          <AvatarFallback>{p.company.slice(0,2)}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <p className="font-semibold">{p.studentName}</p>
+                          <p className="text-sm text-muted-foreground">{p.company}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              ) : (
+                <Card>
+                    <CardContent className="py-12 text-center">
+                        <p className="text-muted-foreground">No placements to show yet.</p>
                     </CardContent>
-                  </Card>
-                ))}
-              </div>
+                </Card>
+              )}
             </div>
           </div>
         </TabsContent>
@@ -109,16 +111,24 @@ export default function PlacementsAchievementsPage() {
             </div>
             <div className="lg:col-span-2">
               <h2 className="text-xl font-bold mb-4 font-headline">Department Achievements</h2>
-              <div className="space-y-4">
-                {achievements.map(a => (
-                  <Card key={a.id}>
-                    <CardHeader>
-                      <CardTitle className="text-lg font-headline">{a.title}</CardTitle>
-                      <CardDescription>{a.description}</CardDescription>
-                    </CardHeader>
-                  </Card>
-                ))}
-              </div>
+              {achievements.length > 0 ? (
+                <div className="space-y-4">
+                  {achievements.map(a => (
+                    <Card key={a.id}>
+                      <CardHeader>
+                        <CardTitle className="text-lg font-headline">{a.title}</CardTitle>
+                        <CardDescription>{a.description}</CardDescription>
+                      </CardHeader>
+                    </Card>
+                  ))}
+                </div>
+              ) : (
+                 <Card>
+                    <CardContent className="py-12 text-center">
+                        <p className="text-muted-foreground">No achievements posted yet.</p>
+                    </CardContent>
+                </Card>
+              )}
             </div>
           </div>
         </TabsContent>

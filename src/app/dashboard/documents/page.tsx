@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -22,11 +23,7 @@ type Document = {
   galleryUrls: string[];
 };
 
-const initialDocuments: Document[] = [
-  { id: 1, title: 'Newsletter - August 2025', fileName: 'newsletter_aug_2025.pdf', uploadDate: new Date('2025-08-01'), fileType: 'PDF', galleryUrls: ['https://picsum.photos/seed/doc1-1/800/600', 'https://picsum.photos/seed/doc1-2/800/600'] },
-  { id: 2, title: 'MoU with TechCorp', fileName: 'mou_techcorp.docx', uploadDate: new Date('2025-07-20'), fileType: 'DOCX', galleryUrls: [] },
-  { id: 3, title: 'Academic Calendar 2025-26', fileName: 'academic_calendar.xlsx', uploadDate: new Date('2025-06-15'), fileType: 'XLSX', galleryUrls: ['https://picsum.photos/seed/doc3-1/800/600'] },
-];
+const initialDocuments: Document[] = [];
 
 export default function DocumentsPage() {
   const [documents, setDocuments] = useState(initialDocuments);
@@ -94,61 +91,65 @@ export default function DocumentsPage() {
               <CardTitle className="font-headline">Uploaded Documents</CardTitle>
             </CardHeader>
             <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Title</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Date Uploaded</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {documents.map((doc) => (
-                    <TableRow key={doc.id}>
-                      <TableCell className="font-medium flex items-center gap-2">
-                        <FileText className="h-4 w-4 text-muted-foreground" />
-                        {doc.title}
-                      </TableCell>
-                      <TableCell>{doc.fileType}</TableCell>
-                      <TableCell>{format(doc.uploadDate, 'dd MMM yyyy')}</TableCell>
-                      <TableCell className="text-right space-x-0">
-                        {doc.galleryUrls.length > 0 && (
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <Button variant="ghost" size="icon">
-                                <GalleryHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DialogTrigger>
-                            <DialogContent className="max-w-3xl">
-                              <DialogHeader>
-                                <DialogTitle>{doc.title} - Photo Gallery</DialogTitle>
-                              </DialogHeader>
-                              <Carousel className="w-full">
-                                <CarouselContent>
-                                  {doc.galleryUrls.map((url, index) => (
-                                    <CarouselItem key={index}>
-                                      <Image src={url} alt={`Gallery image ${index + 1}`} width={1200} height={800} data-ai-hint="document photo" className="rounded-md object-contain" />
-                                    </CarouselItem>
-                                  ))}
-                                </CarouselContent>
-                                <CarouselPrevious />
-                                <CarouselNext />
-                              </Carousel>
-                            </DialogContent>
-                          </Dialog>
-                        )}
-                        <Button variant="ghost" size="icon">
-                          <Download className="h-4 w-4" />
-                        </Button>
-                        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </TableCell>
+              {documents.length > 0 ? (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Title</TableHead>
+                      <TableHead>Type</TableHead>
+                      <TableHead>Date Uploaded</TableHead>
+                      <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {documents.map((doc) => (
+                      <TableRow key={doc.id}>
+                        <TableCell className="font-medium flex items-center gap-2">
+                          <FileText className="h-4 w-4 text-muted-foreground" />
+                          {doc.title}
+                        </TableCell>
+                        <TableCell>{doc.fileType}</TableCell>
+                        <TableCell>{format(doc.uploadDate, 'dd MMM yyyy')}</TableCell>
+                        <TableCell className="text-right space-x-0">
+                          {doc.galleryUrls.length > 0 && (
+                            <Dialog>
+                              <DialogTrigger asChild>
+                                <Button variant="ghost" size="icon">
+                                  <GalleryHorizontal className="h-4 w-4" />
+                                </Button>
+                              </DialogTrigger>
+                              <DialogContent className="max-w-3xl">
+                                <DialogHeader>
+                                  <DialogTitle>{doc.title} - Photo Gallery</DialogTitle>
+                                </DialogHeader>
+                                <Carousel className="w-full">
+                                  <CarouselContent>
+                                    {doc.galleryUrls.map((url, index) => (
+                                      <CarouselItem key={index}>
+                                        <Image src={url} alt={`Gallery image ${index + 1}`} width={1200} height={800} data-ai-hint="document photo" className="rounded-md object-contain" />
+                                      </CarouselItem>
+                                    ))}
+                                  </CarouselContent>
+                                  <CarouselPrevious />
+                                  <CarouselNext />
+                                </Carousel>
+                              </DialogContent>
+                            </Dialog>
+                          )}
+                          <Button variant="ghost" size="icon">
+                            <Download className="h-4 w-4" />
+                          </Button>
+                          <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              ) : (
+                <p className="text-sm text-muted-foreground text-center py-8">No documents uploaded yet.</p>
+              )}
             </CardContent>
           </Card>
         </div>

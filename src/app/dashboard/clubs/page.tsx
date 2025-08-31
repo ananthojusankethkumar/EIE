@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -10,23 +11,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ImagePlus, X } from 'lucide-react';
 
-const initialContent = `
-The departmental clubs have been buzzing with activity this semester. The Robotics Club recently hosted an inter-departmental 'Line Follower' competition, attracting over 50 participants. 
-
-Our Coding Club conducted a 3-day workshop on "Introduction to Competitive Programming", which was a massive success with students from various years attending.
-
-Furthermore, we solidified our industrial interaction by signing an MoU with InnovateIO for student internships and collaborative projects.
-`;
-
-const initialImages = [
-  'https://picsum.photos/seed/club1/400/300',
-  'https://picsum.photos/seed/club2/400/300',
-  'https://picsum.photos/seed/club3/400/300',
-];
-
 export default function ClubsPage() {
-  const [content, setContent] = useState(initialContent);
-  const [images, setImages] = useState<string[]>(initialImages);
+  const [content, setContent] = useState('');
+  const [images, setImages] = useState<string[]>([]);
   const [newImageFiles, setNewImageFiles] = useState<File[]>([]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
