@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { ImagePlus, Loader2, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -74,7 +75,6 @@ export default function ClubsPage() {
   
   const removeExistingImage = async (index: number) => {
     const imageToRemove = images[index];
-    if (!confirm(`Are you sure you want to delete this image? This will be saved immediately.`)) return;
     
     try {
       // Delete from storage
@@ -189,9 +189,25 @@ export default function ClubsPage() {
               {images.map((img, index) => (
                 <div key={img.storagePath} className="relative group">
                   <Image src={img.url} alt={`Gallery image ${index + 1}`} width={400} height={300} data-ai-hint="event photo" className="rounded-md object-cover aspect-video" />
-                  <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeExistingImage(index)}>
-                    <X className="h-4 w-4" />
-                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          This will permanently delete the image. This action cannot be undone.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => removeExistingImage(index)}>Delete</AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               ))}
                {newImagePreviews.map((src, index) => (

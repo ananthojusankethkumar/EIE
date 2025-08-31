@@ -21,6 +21,7 @@ import { Calendar as CalendarIconLucide, Clock, GalleryHorizontal, MapPin, Image
 import { format } from "date-fns";
 import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose, DialogDescription } from '@/components/ui/dialog';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { useToast } from '@/hooks/use-toast';
 
@@ -69,15 +70,15 @@ export default function EventsPage() {
       try {
         const q = query(collection(db, 'events'), orderBy('date', 'desc'));
         const querySnapshot = await getDocs(q);
-        const fetchedEvents: Event[] = [];
-        querySnapshot.forEach((doc) => {
-          const data = doc.data();
-          fetchedEvents.push({ 
-            id: doc.id, 
-            ...data,
-            date: data.date.toDate(),
-          } as Event);
+        const fetchedEvents = querySnapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+                id: doc.id,
+                ...data,
+                date: data.date.toDate(),
+            } as Event;
         });
+
         if (isMounted) {
             setEvents(fetchedEvents);
         }
@@ -113,8 +114,6 @@ export default function EventsPage() {
     const pathToRemove = editingEvent.galleryStoragePaths[index];
     const urlToRemove = editingEvent.galleryUrls[index];
 
-    if (!confirm("Are you sure you want to remove this image? This action is permanent and cannot be undone.")) return;
-    
     try {
         const imageRef = ref(storage, pathToRemove);
         await deleteObject(imageRef);
@@ -260,8 +259,6 @@ export default function EventsPage() {
   };
   
   const removeEvent = async (event: Event) => {
-    if (!confirm(`Are you sure you want to delete the event: "${event.title}"?`)) return;
-
     try {
       // Delete from firestore
       await deleteDoc(doc(db, 'events', event.id));
@@ -408,9 +405,25 @@ export default function EventsPage() {
                         <Button variant="outline" size="icon" onClick={() => openEditModal(event)}>
                             <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="destructive" size="icon" onClick={() => removeEvent(event)}>
-                            <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button variant="destructive" size="icon">
+                                <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                This action cannot be undone. This will permanently delete the event &quot;{event.title}&quot; and all its associated data.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction onClick={() => removeEvent(event)}>Delete</AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
                     </div>
                     <div className="grid md:grid-cols-3">
                       <div className="md:col-span-1">
@@ -550,9 +563,25 @@ export default function EventsPage() {
                     {editingEvent?.galleryUrls.map((url, index) => (
                        <div key={url} className="relative group">
                           <Image src={url} alt={`Existing image ${index + 1}`} width={100} height={100} data-ai-hint="event photo" className="rounded-md object-cover aspect-square" />
-                          <Button type="button" variant="destructive" size="icon" className="absolute top-1 right-1 h-5 w-5 opacity-0 group-hover:opacity-100" onClick={() => removeExistingGalleryImage(index)}>
-                            <X className="h-3 w-3" />
-                          </Button>
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button type="button" variant="destructive" size="icon" className="absolute top-1 right-1 h-5 w-5 opacity-0 group-hover:opacity-100">
+                                <X className="h-3 w-3" />
+                              </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  This action will permanently delete this image.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => removeExistingGalleryImage(index)}>Delete</AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
                         </div>
                     ))}
                     {editGalleryPreviews.map((src, index) => (

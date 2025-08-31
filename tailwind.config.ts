@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 import {fontFamily} from 'tailwindcss/defaultTheme';
 
@@ -11,8 +12,6 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['var(--font-inter)', ...fontFamily.sans],
-        headline: ['var(--font-inter)', ...fontFamily.sans],
         sans: ['var(--font-inter)', ...fontFamily.sans],
         code: ['monospace'],
       },

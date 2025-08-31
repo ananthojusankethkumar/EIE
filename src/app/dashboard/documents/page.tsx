@@ -19,6 +19,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Download, FileText, FileUp, GalleryHorizontal, ImagePlus, Loader2, Trash2, X, Edit } from "lucide-react";
 import { format } from "date-fns";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose, DialogDescription } from '@/components/ui/dialog';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { useToast } from '@/hooks/use-toast';
 
@@ -162,7 +163,6 @@ export default function DocumentsPage() {
   };
 
   const removeDocument = async (docToRemove: Document) => {
-    if(!confirm(`Are you sure you want to delete "${docToRemove.title}"?`)) return;
     try {
       await deleteDoc(doc(db, 'documents', docToRemove.id));
       const fileRef = ref(storage, docToRemove.fileStoragePath);
@@ -195,8 +195,6 @@ export default function DocumentsPage() {
     if (!editingDocument) return;
     const pathToRemove = editingDocument.galleryStoragePaths[index];
     const urlToRemove = editingDocument.galleryUrls[index];
-
-    if (!confirm("Are you sure you want to remove this image? This action is permanent.")) return;
     
     try {
         const imageRef = ref(storage, pathToRemove);
@@ -375,9 +373,25 @@ export default function DocumentsPage() {
                                 <Download className="h-4 w-4" />
                               </a>
                             </Button>
-                            <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => removeDocument(doc)}>
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive">
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    This action cannot be undone. This will permanently delete the document titled &quot;{doc.title}&quot; and all its associated gallery images.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction onClick={() => removeDocument(doc)}>Delete</AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
                           </TableCell>
                         </TableRow>
                       ))}
@@ -416,11 +430,27 @@ export default function DocumentsPage() {
                      <div className="grid grid-cols-3 gap-2">
                         {editingDocument?.galleryUrls.map((url, index) => (
                           <div key={url} className="relative group">
-                              <Image src={url} alt={`Existing image ${index + 1}`} width={100} height={100} data-ai-hint="document photo" className="rounded-md object-cover aspect-square" />
-                              <Button type="button" variant="destructive" size="icon" className="absolute top-1 right-1 h-5 w-5 opacity-0 group-hover:opacity-100" onClick={() => removeExistingGalleryImage(index)}>
-                                <X className="h-3 w-3" />
-                              </Button>
-                            </div>
+                            <Image src={url} alt={`Existing image ${index + 1}`} width={100} height={100} data-ai-hint="document photo" className="rounded-md object-cover aspect-square" />
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button type="button" variant="destructive" size="icon" className="absolute top-1 right-1 h-5 w-5 opacity-0 group-hover:opacity-100">
+                                  <X className="h-3 w-3" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    This action will permanently delete this image.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction onClick={() => removeExistingGalleryImage(index)}>Delete</AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          </div>
                         ))}
                         {editGalleryPreviews.map((src, index) => (
                           <div key={src} className="relative group">
