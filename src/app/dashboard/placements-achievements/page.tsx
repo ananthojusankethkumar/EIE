@@ -55,8 +55,8 @@ export default function PlacementsAchievementsPage() {
                     <Input id="company-name" placeholder="e.g., Acme Inc." />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="logo">Company Logo</Label>
-                    <Input id="logo" type="file" accept="image/*" />
+                    <Label htmlFor="logo">Company Logos</Label>
+                    <Input id="logo" type="file" accept="image/*" multiple />
                   </div>
                 </CardContent>
                 <CardFooter>

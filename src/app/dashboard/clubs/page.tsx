@@ -27,15 +27,23 @@ const initialImages = [
 export default function ClubsPage() {
   const [content, setContent] = useState(initialContent);
   const [images, setImages] = useState<string[]>(initialImages);
-  const [newImages, setNewImages] = useState<File[]>([]);
+  const [newImageFiles, setNewImageFiles] = useState<File[]>([]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
-      setNewImages(Array.from(e.target.files));
+      setNewImageFiles(prev => [...prev, ...Array.from(e.target.files!)]);
     }
   };
 
-  const newImagePreviews = newImages.map(file => URL.createObjectURL(file));
+  const removeNewImage = (index: number) => {
+    setNewImageFiles(prev => prev.filter((_, i) => i !== index));
+  }
+  
+  const removeExistingImage = (index: number) => {
+    setImages(prev => prev.filter((_, i) => i !== index));
+  }
+
+  const newImagePreviews = newImageFiles.map(file => URL.createObjectURL(file));
 
   return (
     <div className="animate-fade-in">
@@ -65,14 +73,17 @@ export default function ClubsPage() {
               {images.map((src, index) => (
                 <div key={index} className="relative group">
                   <Image src={src} alt={`Gallery image ${index + 1}`} width={400} height={300} data-ai-hint="event photo" className="rounded-md object-cover aspect-video" />
-                  <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeExistingImage(index)}>
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
               ))}
                {newImagePreviews.map((src, index) => (
-                <div key={index} className="relative group">
+                <div key={src} className="relative group">
                   <Image src={src} alt={`New gallery image ${index + 1}`} width={400} height={300} data-ai-hint="event photo" className="rounded-md object-cover aspect-video" />
+                   <Button variant="destructive" size="icon" className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeNewImage(index)}>
+                    <X className="h-4 w-4" />
+                  </Button>
                 </div>
               ))}
               <Label htmlFor="gallery-upload" className="flex flex-col items-center justify-center border-2 border-dashed rounded-md cursor-pointer aspect-video text-muted-foreground hover:bg-accent">

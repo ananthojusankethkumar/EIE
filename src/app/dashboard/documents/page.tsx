@@ -37,7 +37,7 @@ export default function DocumentsPage() {
         <div className="lg:col-span-1 animate-slide-in-from-bottom" style={{animationDelay: '100ms'}}>
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline flex items-center gap-2"><FileUp className="h-5 w-5" /> Upload Document</CardTitle>
+              <CardTitle className="font-headline flex items-center gap-2"><FileUp className="h-5 w-5" /> Upload Documents</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4">
               <div className="grid gap-2">
@@ -45,12 +45,12 @@ export default function DocumentsPage() {
                 <Input id="doc-title" placeholder="e.g., Newsletter - September 2025" />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="doc-file">File</Label>
-                <Input id="doc-file" type="file" accept=".pdf,.docx,.xlsx" />
+                <Label htmlFor="doc-file">Files</Label>
+                <Input id="doc-file" type="file" accept=".pdf,.docx,.xlsx" multiple />
               </div>
             </CardContent>
             <CardFooter>
-              <Button>Upload File</Button>
+              <Button>Upload Files</Button>
             </CardFooter>
           </Card>
         </div>
