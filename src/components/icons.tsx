@@ -14,12 +14,12 @@ export function EIELogo(props: SVGProps<SVGSVGElement>) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0" />
-      <path d="M12 12l-3.5 2" />
-      <path d="M12 8v-2" />
-      <path d="M16 12h2" />
-      <path d="M12 16v2" />
-      <path d="M8 12h-2" />
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+      <path d="M19 5v4" />
+      <path d="M19 15v4" />
+      <path d="M5 5v4" />
+      <path d="M5 15v4" />
     </svg>
   );
 }
