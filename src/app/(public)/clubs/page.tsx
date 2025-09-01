@@ -4,7 +4,7 @@
 import { PageHeader } from "@/components/feature/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Award, BarChart, Calendar, Handshake, Heart, Target } from "lucide-react";
+import { Award, Handshake, Target } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { db } from '@/lib/firebase';
