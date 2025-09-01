@@ -84,13 +84,16 @@
   }
 }
 
-@layer components {
-    .neumorphic-outset {
-        background-color: #111111;
-        box-shadow: 6px 6px 12px #0a0a0a, -6px -6px 12px #181818;
-    }
-    .neumorphic-inset {
-        background-color: #111111;
-        box-shadow: inset 6px 6px 12px #0a0a0a, inset -6px -6px 12px #181818;
-    }
+@layer utilities {
+  .neumorphic-outset-dark {
+    background-color: #1a1a1a; /* A slightly lighter shade for the component */
+    box-shadow: 6px 6px 12px #111, -6px -6px 12px #232323;
+  }
+  .neumorphic-inset-dark {
+    background-color: #1a1a1a;
+    box-shadow: inset 6px 6px 12px #111, inset -6px -6px 12px #232323;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+  }
 }
