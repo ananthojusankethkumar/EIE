@@ -59,7 +59,6 @@ export default function ClubsPage() {
     }
   };
 
-
   const missionCards = [
       { title: 'Innovation', icon: Award, description: 'Fostering a culture of innovation and creativity among students, encouraging them to think outside the box.'},
       { title: 'Collaboration', icon: Handshake, description: 'Promoting teamwork and collaboration, preparing students for real-world engineering challenges.'},
@@ -67,24 +66,34 @@ export default function ClubsPage() {
   ];
 
   return (
-    <div className="bg-[#111111] text-white overflow-x-hidden">
+    <div className="text-gray-800 overflow-x-hidden relative">
+       <Image 
+            src="https://picsum.photos/1920/1080"
+            alt="Abstract background"
+            data-ai-hint="abstract gradient"
+            fill
+            className="object-cover object-center fixed top-0 left-0 w-full h-full -z-10 opacity-90"
+        />
+
       {/* Hero Section */}
       <section className="relative min-h-[60vh] md:min-h-[80vh] flex items-center justify-center text-center overflow-hidden z-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
           <h1 
-            className="text-6xl md:text-9xl font-extrabold tracking-tighter font-headline animate-slide-in-from-bottom bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-400 text-transparent bg-clip-text" 
+            className="text-6xl md:text-9xl font-extrabold tracking-tighter font-headline animate-slide-in-from-bottom"
             style={{
                 animationDelay: '100ms',
+                color: 'white',
+                textShadow: '0 4px 15px rgba(0,0,0,0.2)'
             }}
           >
             Vinsa Club
           </h1>
-          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-gray-300/90 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
+          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-white/90 animate-slide-in-from-bottom" style={{animationDelay: '200ms', textShadow: '0 2px 8px rgba(0,0,0,0.2)'}}>
             The official club of the Department of Electronic and Instrumentation Engineering, where innovation meets excellence.
           </p>
            <Button 
             size="lg" 
-            className="mt-8 bg-white/10 text-white border border-white/20 backdrop-blur-sm hover:bg-white/20 shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-in-from-bottom" 
+            className="mt-8 bg-white/90 text-primary-foreground hover:bg-white shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-in-from-bottom" 
             style={{animationDelay: '300ms'}} 
             onClick={handleScrollToGallery}
           >
@@ -97,14 +106,14 @@ export default function ClubsPage() {
         {/* About Section */}
         <section id="about" className="mb-20 md:mb-32">
             <div className="grid md:grid-cols-2 gap-16 items-center">
-                <div className="animate-slide-in-from-bottom" style={{animationDelay: '400ms'}}>
-                    <h2 className="text-3xl lg:text-4xl font-bold font-headline text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400">About Vinsa</h2>
-                    <div className="mt-6 text-gray-300 leading-relaxed space-y-4">
+                <div className="animate-slide-in-from-bottom bg-white/50 backdrop-blur-md border border-white/30 p-8 rounded-xl shadow-lg" style={{animationDelay: '400ms'}}>
+                    <h2 className="text-3xl lg:text-4xl font-bold font-headline text-primary-foreground">About Vinsa</h2>
+                    <div className="mt-6 text-gray-700 leading-relaxed space-y-4">
                        {isLoading ? (
                             <>
-                                <Skeleton className="h-4 w-full bg-white/10 rounded" />
-                                <Skeleton className="h-4 w-full bg-white/10 rounded" />
-                                <Skeleton className="h-4 w-5/6 bg-white/10 rounded" />
+                                <Skeleton className="h-4 w-full bg-black/10 rounded" />
+                                <Skeleton className="h-4 w-full bg-black/10 rounded" />
+                                <Skeleton className="h-4 w-5/6 bg-black/10 rounded" />
                             </>
                         ) : (
                              <p>
@@ -114,7 +123,7 @@ export default function ClubsPage() {
                     </div>
                 </div>
                 <div className="animate-slide-in-from-bottom" style={{animationDelay: '500ms'}}>
-                    <div className="relative p-1 bg-gradient-to-br from-white/20 to-transparent rounded-xl shadow-2xl shadow-purple-500/20">
+                    <div className="relative p-1 bg-gradient-to-br from-white/60 to-transparent rounded-xl shadow-2xl">
                          <Image 
                             src="https://picsum.photos/600/400"
                             width={600}
@@ -130,41 +139,41 @@ export default function ClubsPage() {
 
         {/* Mission Section (Glassmorphism) */}
         <section className="mb-20 md:mb-32">
-            <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400">Our Mission</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-12 text-white" style={{textShadow: '0 2px 8px rgba(0,0,0,0.2)'}}>Our Mission</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {missionCards.map((card, i) => (
                      <Card 
                         key={card.title} 
-                        className="text-center bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/30 hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 animate-slide-in-from-bottom" 
+                        className="text-center bg-white/70 backdrop-blur-md border border-white/20 hover:border-white/50 hover:shadow-2xl transition-all duration-300 animate-slide-in-from-bottom" 
                         style={{animationDelay: `${600 + i * 100}ms`}}
                      >
                         <CardHeader>
-                            <div className="mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-full h-16 w-16 flex items-center justify-center border-2 border-white/20 shadow-md">
+                            <div className="mx-auto bg-gradient-to-br from-pink-400 to-blue-400 rounded-full h-16 w-16 flex items-center justify-center border-2 border-white/50 shadow-md">
                                 <card.icon className="h-8 w-8 text-white" />
                             </div>
-                            <CardTitle className="font-headline mt-4 text-white">{card.title}</CardTitle>
+                            <CardTitle className="font-headline mt-4 text-gray-800">{card.title}</CardTitle>
                         </CardHeader>
                         <CardContent>
-                           <p className="text-gray-400">{card.description}</p>
+                           <p className="text-gray-600">{card.description}</p>
                         </CardContent>
                     </Card>
                 ))}
             </div>
         </section>
 
-        {/* Photo Gallery Section (Neumorphism) */}
+        {/* Photo Gallery Section */}
         <section id="gallery" className="mb-16 md:mb-24">
-            <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400">Glimpses of Vinsa</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-12 text-white" style={{textShadow: '0 2px 8px rgba(0,0,0,0.2)'}}>Glimpses of Vinsa</h2>
              {isLoading ? (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    {[...Array(4)].map((_, i) => <Skeleton key={i} className="aspect-square w-full rounded-xl bg-white/10" />)}
+                    {[...Array(4)].map((_, i) => <Skeleton key={i} className="aspect-square w-full rounded-xl bg-black/10" />)}
                 </div>
             ) : images.length > 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {images.map((image, index) => (
                         <div 
                            key={image.storagePath} 
-                           className="p-2 rounded-2xl transition-all duration-300 animate-fade-in neumorphic-outset hover:neumorphic-inset" 
+                           className="p-2 bg-white/60 backdrop-blur-sm rounded-2xl transition-all duration-300 animate-fade-in shadow-md hover:shadow-xl hover:scale-105" 
                            style={{animationDelay: `${index * 100}ms`}}
                         >
                             <Image
@@ -179,8 +188,8 @@ export default function ClubsPage() {
                     ))}
                 </div>
             ) : (
-                <Card className="bg-white/5 backdrop-blur-md border border-white/10">
-                    <CardContent className="py-12 text-center text-gray-400">
+                <Card className="bg-white/70 backdrop-blur-md border border-white/20">
+                    <CardContent className="py-12 text-center text-gray-600">
                         No gallery images have been uploaded yet.
                     </CardContent>
                 </Card>
