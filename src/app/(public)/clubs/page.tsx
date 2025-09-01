@@ -67,33 +67,24 @@ export default function ClubsPage() {
   ];
 
   return (
-    <div className="bg-[#0a0a0a] text-white overflow-x-hidden">
+    <div className="bg-[#111111] text-white overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] md:min-h-[90vh] flex items-center justify-center text-center overflow-hidden z-10">
-        <div className="absolute inset-0 bg-black/50 z-10"></div>
-        <Image 
-            src="https://picsum.photos/1920/1080"
-            alt="Vinsa Club Background"
-            fill
-            data-ai-hint="abstract technology"
-            className="object-cover"
-        />
+      <section className="relative min-h-[60vh] md:min-h-[80vh] flex items-center justify-center text-center overflow-hidden z-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
           <h1 
-            className="text-5xl md:text-8xl font-extrabold tracking-tighter font-headline animate-slide-in-from-bottom" 
+            className="text-6xl md:text-9xl font-extrabold tracking-tighter font-headline animate-slide-in-from-bottom bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-400 text-transparent bg-clip-text" 
             style={{
                 animationDelay: '100ms',
-                textShadow: '0 0 20px rgba(0,0,0,0.5)'
             }}
           >
             Vinsa Club
           </h1>
-          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-gray-200/90 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
+          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-gray-300/90 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
             The official club of the Department of Electronic and Instrumentation Engineering, where innovation meets excellence.
           </p>
            <Button 
             size="lg" 
-            className="mt-8 bg-white text-primary hover:bg-gray-100 shadow-lg shadow-white/10 hover:shadow-xl transition-all duration-300 animate-slide-in-from-bottom" 
+            className="mt-8 bg-white/10 text-white border border-white/20 backdrop-blur-sm hover:bg-white/20 shadow-lg hover:shadow-xl transition-all duration-300 animate-slide-in-from-bottom" 
             style={{animationDelay: '300ms'}} 
             onClick={handleScrollToGallery}
           >
@@ -116,14 +107,14 @@ export default function ClubsPage() {
                                 <Skeleton className="h-4 w-5/6 bg-white/10 rounded" />
                             </>
                         ) : (
-                            <p>
+                             <p>
                                 {content || 'Vinsa is the dynamic hub for students passionate about electronics and instrumentation. We bridge the gap between academic theory and practical application through hands-on projects, workshops, and industry interactions. Our goal is to create a vibrant community of innovators and problem-solvers.'}
                             </p>
                         )}
                     </div>
                 </div>
                 <div className="animate-slide-in-from-bottom" style={{animationDelay: '500ms'}}>
-                    <div className="relative p-1 bg-gradient-to-br from-white/20 to-transparent rounded-xl shadow-2xl shadow-primary/20">
+                    <div className="relative p-1 bg-gradient-to-br from-white/20 to-transparent rounded-xl shadow-2xl shadow-purple-500/20">
                          <Image 
                             src="https://picsum.photos/600/400"
                             width={600}
@@ -137,19 +128,19 @@ export default function ClubsPage() {
             </div>
         </section>
 
-        {/* Mission Section */}
+        {/* Mission Section (Glassmorphism) */}
         <section className="mb-20 md:mb-32">
             <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400">Our Mission</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {missionCards.map((card, i) => (
                      <Card 
                         key={card.title} 
-                        className="text-center bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/30 hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 animate-slide-in-from-bottom" 
+                        className="text-center bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/30 hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 animate-slide-in-from-bottom" 
                         style={{animationDelay: `${600 + i * 100}ms`}}
                      >
                         <CardHeader>
-                            <div className="mx-auto bg-primary/10 rounded-full h-16 w-16 flex items-center justify-center border-2 border-primary/30 shadow-md">
-                                <card.icon className="h-8 w-8 text-primary" />
+                            <div className="mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-full h-16 w-16 flex items-center justify-center border-2 border-white/20 shadow-md">
+                                <card.icon className="h-8 w-8 text-white" />
                             </div>
                             <CardTitle className="font-headline mt-4 text-white">{card.title}</CardTitle>
                         </CardHeader>
@@ -161,7 +152,7 @@ export default function ClubsPage() {
             </div>
         </section>
 
-        {/* Photo Gallery Section */}
+        {/* Photo Gallery Section (Neumorphism) */}
         <section id="gallery" className="mb-16 md:mb-24">
             <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400">Glimpses of Vinsa</h2>
              {isLoading ? (
@@ -169,16 +160,20 @@ export default function ClubsPage() {
                     {[...Array(4)].map((_, i) => <Skeleton key={i} className="aspect-square w-full rounded-xl bg-white/10" />)}
                 </div>
             ) : images.length > 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                     {images.map((image, index) => (
-                        <div key={image.storagePath} className="overflow-hidden rounded-xl group animate-fade-in border-2 p-1 bg-white/5 border-white/10 hover:border-white/50 transition-all shadow-lg hover:shadow-primary/20" style={{animationDelay: `${index * 100}ms`}}>
+                        <div 
+                           key={image.storagePath} 
+                           className="p-2 rounded-2xl transition-all duration-300 animate-fade-in neumorphic-outset hover:neumorphic-inset" 
+                           style={{animationDelay: `${index * 100}ms`}}
+                        >
                             <Image
                                 src={image.url}
                                 alt={`Vinsa Gallery Image ${index + 1}`}
                                 width={400}
                                 height={400}
                                 data-ai-hint="club event"
-                                className="aspect-square object-cover w-full h-full rounded-md transform group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                                className="aspect-square object-cover w-full h-full rounded-xl"
                             />
                         </div>
                     ))}
