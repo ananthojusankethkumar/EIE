@@ -158,20 +158,6 @@ export default function ClubsPage() {
             )}
         </section>
 
-        {/* Join Us Section */}
-        <section id="join-us">
-            <Card className="bg-gradient-to-r from-primary to-purple-600 text-white text-center py-12 px-6 animate-fade-in">
-                <CardContent>
-                    <h2 className="text-3xl font-bold font-headline">Ready to Innovate?</h2>
-                    <p className="mt-2 max-w-2xl mx-auto text-lg">
-                        Become a part of the Vinsa family. Sharpen your skills, build your network, and make your mark.
-                    </p>
-                     <Button size="lg" className="mt-6 bg-white text-primary hover:bg-gray-100">
-                        Contact a Member to Join
-                    </Button>
-                </CardContent>
-            </Card>
-        </section>
       </div>
     </div>
   );
