@@ -51,6 +51,14 @@ export default function ClubsPage() {
         };
     }, []);
 
+  const handleScrollToGallery = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    const galleryElement = document.getElementById('gallery');
+    if (galleryElement) {
+        galleryElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
 
   const missionCards = [
       { title: 'Innovation', icon: Award, description: 'To foster a culture of innovation and creativity among students, encouraging them to think outside the box.'},
@@ -70,8 +78,8 @@ export default function ClubsPage() {
           <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-indigo-100 animate-slide-in-from-bottom" style={{animationDelay: '200ms'}}>
             The official club of the Department of Electronic and Instrumentation Engineering.
           </p>
-           <Button asChild size="lg" className="mt-8 bg-white text-primary hover:bg-gray-100 animate-slide-in-from-bottom" style={{animationDelay: '300ms'}}>
-            <a href="#gallery">View Our Gallery</a>
+           <Button size="lg" className="mt-8 bg-white text-primary hover:bg-gray-100 animate-slide-in-from-bottom" style={{animationDelay: '300ms'}} onClick={handleScrollToGallery}>
+            View Our Gallery
            </Button>
         </div>
       </section>
