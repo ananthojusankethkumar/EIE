@@ -22,24 +22,33 @@ export default function ClubsPage() {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
+        let isMounted = true;
         const fetchClubsData = async () => {
             try {
                 const docRef = doc(db, 'pages', 'clubs-and-interactions');
                 const docSnap = await getDoc(docRef);
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    setContent(data.content || '');
-                    setImages(data.images || []);
-                } else {
-                    console.log("No such document!");
+                if (isMounted) {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        setContent(data.content || '');
+                        setImages(data.images || []);
+                    } else {
+                        console.log("No such document!");
+                    }
                 }
             } catch (error) {
                 console.error("Error fetching clubs content: ", error);
             } finally {
-                setIsLoading(false);
+                if (isMounted) {
+                    setIsLoading(false);
+                }
             }
         };
         fetchClubsData();
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
 
@@ -73,9 +82,17 @@ export default function ClubsPage() {
             <div className="grid md:grid-cols-2 gap-12 items-center">
                 <div className="animate-slide-in-from-bottom" style={{animationDelay: '400ms'}}>
                     <h2 className="text-3xl font-bold font-headline text-primary">About Vinsa</h2>
-                    <p className="mt-4 text-muted-foreground leading-relaxed">
-                        {isLoading ? <Skeleton className="h-24 w-full" /> : content || 'Vinsa is the dynamic hub for students passionate about electronics and instrumentation. We bridge the gap between academic theory and practical application through hands-on projects, workshops, and industry interactions. Our goal is to create a vibrant community of innovators and problem-solvers.'}
-                    </p>
+                    {isLoading ? (
+                        <div className="mt-4 space-y-2">
+                            <Skeleton className="h-4 w-full" />
+                            <Skeleton className="h-4 w-full" />
+                            <Skeleton className="h-4 w-5/6" />
+                        </div>
+                    ) : (
+                        <p className="mt-4 text-muted-foreground leading-relaxed">
+                            {content || 'Vinsa is the dynamic hub for students passionate about electronics and instrumentation. We bridge the gap between academic theory and practical application through hands-on projects, workshops, and industry interactions. Our goal is to create a vibrant community of innovators and problem-solvers.'}
+                        </p>
+                    )}
                 </div>
                 <div className="animate-slide-in-from-bottom" style={{animationDelay: '500ms'}}>
                     <Image 
