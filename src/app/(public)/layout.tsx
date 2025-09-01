@@ -29,14 +29,14 @@ export default function PublicLayout({
           <EIELogo className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg font-headline">EIE Department</span>
         </Link>
-        <nav className="ml-auto hidden lg:flex gap-4 sm:gap-6">
+        <nav className="ml-auto hidden md:flex gap-4 sm:gap-6">
           {navLinks.map(link => (
              <Link key={link.href} href={link.href} className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
               {link.label}
             </Link>
           ))}
         </nav>
-         <div className="ml-auto flex items-center gap-4 lg:hidden">
+         <div className="ml-auto flex items-center gap-4 md:hidden">
             <Sheet>
                 <SheetTrigger asChild>
                     <Button variant="outline" size="icon">
@@ -72,7 +72,7 @@ export default function PublicLayout({
                 </SheetContent>
             </Sheet>
         </div>
-        <div className="hidden lg:flex ml-4">
+        <div className="hidden md:flex ml-4">
              <Button asChild>
                 <Link href="/login">Admin Login <ArrowRight className="ml-2 h-4 w-4"/></Link>
             </Button>
