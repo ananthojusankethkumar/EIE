@@ -4,7 +4,7 @@ import { EIELogo } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookUser, CalendarCheck, Lightbulb, Medal, Newspaper, Rss, Star, Users, Briefcase, Phone, Menu } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -53,6 +53,9 @@ export default function HomePage() {
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="left">
+                    <SheetHeader>
+                        <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                    </SheetHeader>
                     <div className="grid gap-4 py-6">
                         <Link href="#" className="flex items-center gap-2" prefetch={false}>
                             <EIELogo className="h-6 w-6 text-primary" />
@@ -212,5 +215,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
