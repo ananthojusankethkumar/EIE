@@ -24,19 +24,12 @@ export default function PublicLayout({
 }) {
   return (
     <div className="flex flex-col min-h-dvh bg-background text-foreground">
-        <header className="px-4 lg:px-6 h-16 flex items-center bg-background/95 backdrop-blur-sm sticky top-0 z-50 border-b">
+      <header className="px-4 lg:px-6 h-16 flex items-center bg-background/95 backdrop-blur-sm sticky top-0 z-50 border-b">
         <Link href="/" className="flex items-center justify-center gap-2" prefetch={false}>
           <EIELogo className="h-6 w-6 text-primary" />
           <span className="font-bold text-lg font-headline">EIE Department</span>
         </Link>
-        <nav className="ml-auto hidden md:flex gap-4 sm:gap-6">
-          {navLinks.map(link => (
-             <Link key={link.href} href={link.href} className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-         <div className="ml-auto flex items-center gap-4 md:hidden">
+        <div className="ml-auto flex items-center gap-4">
             <Sheet>
                 <SheetTrigger asChild>
                     <Button variant="outline" size="icon">
@@ -53,7 +46,7 @@ export default function PublicLayout({
                             <EIELogo className="h-6 w-6 text-primary" />
                             <span className="font-bold text-lg font-headline">EIE Department</span>
                         </Link>
-                        <nav className="grid gap-2">
+                        <nav className="grid gap-2 mt-4">
                            {navLinks.map((link) => (
                                 <Link
                                 key={link.href}
@@ -65,17 +58,12 @@ export default function PublicLayout({
                                 </Link>
                             ))}
                         </nav>
-                        <Button asChild>
-                            <Link href="/login">Admin Login</Link>
+                        <Button asChild className="mt-4">
+                            <Link href="/login">Admin Login <ArrowRight className="ml-2 h-4 w-4"/></Link>
                         </Button>
                     </div>
                 </SheetContent>
             </Sheet>
-        </div>
-        <div className="hidden md:flex ml-4">
-             <Button asChild>
-                <Link href="/login">Admin Login <ArrowRight className="ml-2 h-4 w-4"/></Link>
-            </Button>
         </div>
       </header>
       <main className="flex-1">{children}</main>
