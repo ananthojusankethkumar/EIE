@@ -1,22 +1,9 @@
 
+
 import { Button } from "@/components/ui/button";
-import { EIELogo } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookUser, CalendarCheck, Lightbulb, Medal, Newspaper, Rss, Star, Users, Briefcase, Phone, Menu } from "lucide-react";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "/faculty", label: "Faculty" },
-  { href: "/research", label: "Research" },
-  { href: "/clubs", label: "Clubs" },
-  { href: "/achievements", label: "Achievements" },
-  { href: "/placements", label: "Placements" },
-  { href: "/events", label: "Events" },
-  { href: "/newsletters", label: "Newsletters" },
-  { href: "/contact", label: "Contact" },
-];
+import { ArrowRight, CalendarCheck, Lightbulb, Briefcase, Phone, Rss, Star, Users } from "lucide-react";
 
 const featureCards = [
   { title: "Our Faculty", description: "Meet our dedicated and experienced professors and staff.", href: "/faculty", icon: Users },
@@ -24,69 +11,14 @@ const featureCards = [
   { title: "Placements", description: "Explore the successful career paths of our graduates.", href: "/placements", icon: Briefcase },
   { title: "Latest Events", description: "Stay updated with our department's workshops, seminars, and activities.", href: "/events", icon: CalendarCheck },
   { title: "Research & Innovation", description: "Discover the cutting-edge research shaping the future.", href: "/research", icon: Lightbulb },
-  { title: "Newsletters", description: "Read our latest newsletters and official documents.", href: "/newsletters", icon: Newspaper },
+  { title: "Newsletters", description: "Read our latest newsletters and official documents.", href: "/newsletters", icon: Rss },
   { title: "Student Clubs", description: "Get involved with our vibrant student-led clubs and organizations.", href: "/clubs", icon: Rss },
   { title: "Contact Us", description: "Get in touch with the department for inquiries.", href: "/contact", icon: Phone },
 ];
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-dvh bg-background text-foreground">
-      <header className="px-4 lg:px-6 h-16 flex items-center bg-background/95 backdrop-blur-sm sticky top-0 z-50 border-b">
-        <Link href="#" className="flex items-center justify-center gap-2" prefetch={false}>
-          <EIELogo className="h-6 w-6 text-primary" />
-          <span className="font-bold text-lg font-headline">EIE Department</span>
-        </Link>
-        <nav className="ml-auto hidden lg:flex gap-4 sm:gap-6">
-          {navLinks.map(link => (
-             <Link key={link.href} href={link.href} className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-         <div className="ml-auto flex items-center gap-4 lg:hidden">
-            <Sheet>
-                <SheetTrigger asChild>
-                    <Button variant="outline" size="icon">
-                        <Menu className="h-6 w-6" />
-                        <span className="sr-only">Open navigation menu</span>
-                    </Button>
-                </SheetTrigger>
-                <SheetContent side="left">
-                    <SheetHeader>
-                        <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-                    </SheetHeader>
-                    <div className="grid gap-4 py-6">
-                        <Link href="#" className="flex items-center gap-2" prefetch={false}>
-                            <EIELogo className="h-6 w-6 text-primary" />
-                            <span className="font-bold text-lg font-headline">EIE Department</span>
-                        </Link>
-                        <nav className="grid gap-2">
-                           {navLinks.map((link) => (
-                                <Link
-                                key={link.href}
-                                href={link.href}
-                                className="text-lg font-medium hover:underline underline-offset-4"
-                                prefetch={false}
-                                >
-                                {link.label}
-                                </Link>
-                            ))}
-                        </nav>
-                        <Button asChild>
-                            <Link href="/login">Admin Login</Link>
-                        </Button>
-                    </div>
-                </SheetContent>
-            </Sheet>
-        </div>
-        <div className="hidden lg:flex ml-4">
-             <Button asChild>
-                <Link href="/login">Admin Login <ArrowRight className="ml-2 h-4 w-4"/></Link>
-            </Button>
-        </div>
-      </header>
-      <main className="flex-1">
+    <>
         <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-primary/10">
           <div className="container px-4 md:px-6">
             <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
@@ -200,18 +132,6 @@ export default function HomePage() {
                 </div>
             </div>
         </section>
-      </main>
-      <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">&copy; 2024 EIE Department. All rights reserved.</p>
-        <nav className="sm:ml-auto flex gap-4 sm:gap-6">
-          <Link href="#" className="text-xs hover:underline underline-offset-4" prefetch={false}>
-            Terms of Service
-          </Link>
-          <Link href="#" className="text-xs hover:underline underline-offset-4" prefetch={false}>
-            Privacy
-          </Link>
-        </nav>
-      </footer>
-    </div>
+    </>
   );
 }
