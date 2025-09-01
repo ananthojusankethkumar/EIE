@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { EIELogo } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookUser, CalendarCheck, Lightbulb, Medal, Newspaper, Rss, Star, Users, Briefcase, Phone } from "lucide-react";
+import { ArrowRight, BookUser, CalendarCheck, Lightbulb, Medal, Newspaper, Rss, Star, Users, Briefcase, Phone, Menu } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -43,10 +44,38 @@ export default function HomePage() {
             </Link>
           ))}
         </nav>
-         <div className="ml-auto lg:hidden">
-            <Button asChild variant="outline">
-                <Link href="/login">Admin Login</Link>
-            </Button>
+         <div className="ml-auto flex items-center gap-4 lg:hidden">
+            <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="outline" size="icon">
+                        <Menu className="h-6 w-6" />
+                        <span className="sr-only">Open navigation menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left">
+                    <div className="grid gap-4 py-6">
+                        <Link href="#" className="flex items-center gap-2" prefetch={false}>
+                            <EIELogo className="h-6 w-6 text-primary" />
+                            <span className="font-bold text-lg font-headline">EIE Department</span>
+                        </Link>
+                        <nav className="grid gap-2">
+                           {navLinks.map((link) => (
+                                <Link
+                                key={link.href}
+                                href={link.href}
+                                className="text-lg font-medium hover:underline underline-offset-4"
+                                prefetch={false}
+                                >
+                                {link.label}
+                                </Link>
+                            ))}
+                        </nav>
+                        <Button asChild>
+                            <Link href="/login">Admin Login</Link>
+                        </Button>
+                    </div>
+                </SheetContent>
+            </Sheet>
         </div>
         <div className="hidden lg:flex ml-4">
              <Button asChild>
@@ -183,3 +212,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
