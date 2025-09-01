@@ -21,7 +21,6 @@ import {
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
@@ -61,7 +60,7 @@ export default function DashboardLayout({
         setUser(user);
         setIsLoading(false);
       } else {
-        router.push('/');
+        router.push('/login');
       }
     });
     return () => unsubscribe();
@@ -69,7 +68,7 @@ export default function DashboardLayout({
 
   const handleLogout = useCallback(async () => {
     await signOut(auth);
-    router.push('/');
+    router.push('/login');
   }, [auth, router]);
 
   if (isLoading) {
