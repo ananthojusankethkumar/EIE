@@ -71,7 +71,7 @@ export default function ClubsPage() {
             The official club of the Department of Electronic and Instrumentation Engineering.
           </p>
            <Button asChild size="lg" className="mt-8 bg-white text-primary hover:bg-gray-100 animate-slide-in-from-bottom" style={{animationDelay: '300ms'}}>
-            <a href="#join-us">Join The Movement</a>
+            <a href="#gallery">View Our Gallery</a>
            </Button>
         </div>
       </section>
