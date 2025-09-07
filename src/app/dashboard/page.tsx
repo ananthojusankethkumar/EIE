@@ -40,8 +40,8 @@ const modules = [
     href: "/dashboard/documents",
   },
   {
-    title: "Clubs & Interactions",
-    description: "Update club activities and interactions.",
+    title: "Vinsa Club",
+    description: "Update Vinsa club activities and interactions.",
     icon: Group,
     href: "/dashboard/clubs",
   },

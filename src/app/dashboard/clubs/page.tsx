@@ -46,7 +46,7 @@ export default function ClubsPage() {
           }
         }
       } catch (error: any) {
-        console.error("Error fetching clubs page data: ", error);
+        console.error("Error fetching Vinsa page data: ", error);
         if (isMounted) {
             toast({ variant: 'destructive', title: 'Error fetching content', description: error.message });
         }
@@ -101,7 +101,7 @@ export default function ClubsPage() {
       // 1. Upload new images
       const newUploadedImages: GalleryImage[] = [];
       for (const file of newImageFiles) {
-        const storageRef = ref(storage, `clubs-gallery/${Date.now()}-${file.name}`);
+        const storageRef = ref(storage, `vinsa-gallery/${Date.now()}-${file.name}`);
         await uploadBytes(storageRef, file);
         const url = await getDownloadURL(storageRef);
         newUploadedImages.push({ url, storagePath: storageRef.fullPath });
@@ -129,9 +129,9 @@ export default function ClubsPage() {
 
       setImages(allImages);
       setNewImageFiles([]);
-      toast({ title: 'Success', description: 'Page content has been saved.' });
+      toast({ title: 'Success', description: 'Vinsa page content has been saved.' });
     } catch (error: any) {
-      console.error("Error saving clubs page data: ", error);
+      console.error("Error saving Vinsa page data: ", error);
       toast({ variant: 'destructive', title: 'Error saving changes', description: error.message });
     } finally {
       setIsSaving(false);
@@ -144,12 +144,12 @@ export default function ClubsPage() {
     return (
       <div className="animate-fade-in">
         <PageHeader
-          title="Clubs & Interactions"
-          description="Update content about club activities, industrial collaborations, and manage photo galleries."
+          title="Vinsa Club Management"
+          description="Update content about Vinsa club activities, industrial collaborations, and manage photo galleries."
         />
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline">Manage Page Content</CardTitle>
+            <CardTitle className="font-headline">Manage Vinsa Page Content</CardTitle>
             <CardDescription>Use the editor to update text and upload images for the photo gallery.</CardDescription>
           </CardHeader>
           <CardContent className="flex justify-center items-center p-12">
@@ -163,12 +163,12 @@ export default function ClubsPage() {
   return (
     <div className="animate-fade-in">
       <PageHeader
-        title="Clubs & Interactions"
-        description="Update content about club activities, industrial collaborations, and manage photo galleries."
+        title="Vinsa Club Management"
+        description="Update content about Vinsa club activities, industrial collaborations, and manage photo galleries."
       />
       <Card className="animate-slide-in-from-bottom">
         <CardHeader>
-          <CardTitle className="font-headline">Manage Page Content</CardTitle>
+          <CardTitle className="font-headline">Manage Vinsa Page Content</CardTitle>
           <CardDescription>Use the editor to update text and upload images for the photo gallery.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6">
@@ -179,7 +179,7 @@ export default function ClubsPage() {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               rows={10}
-              placeholder="Write about club activities..."
+              placeholder="Write about Vinsa club activities..."
               disabled={isSaving}
             />
           </div>
