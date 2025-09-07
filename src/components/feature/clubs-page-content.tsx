@@ -1,19 +1,13 @@
 
 'use client';
 
-import { PageHeader } from "@/components/feature/page-header";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Award, Handshake, Target } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { db } from '@/lib/firebase';
-import { doc, getDoc } from "firebase/firestore";
-import { Skeleton } from "@/components/ui/skeleton";
 
-// Define your images here.
-// IMPORTANT: You must create a folder at `public/vinsa-gallery/`
+// IMPORTANT: Create a folder at `public/vinsa-gallery/`
 // and place images with these exact names inside it.
+// To add or change images, edit this list and update the files in the folder.
 const galleryImages = [
     '1.jpg',
     '2.jpg',
@@ -22,39 +16,6 @@ const galleryImages = [
 ];
 
 export function ClubsPageContent() {
-    const [content, setContent] = useState('');
-    const [isLoading, setIsLoading] = useState(true);
-
-    useEffect(() => {
-        let isMounted = true;
-        const fetchClubsData = async () => {
-            setIsLoading(true);
-            try {
-                const docRef = doc(db, 'pages', 'clubs-and-interactions');
-                const docSnap = await getDoc(docRef);
-                if (isMounted) {
-                    if (docSnap.exists()) {
-                        const data = docSnap.data();
-                        setContent(data.content || '');
-                    } else {
-                        console.log("No such document for clubs page content!");
-                    }
-                }
-            } catch (error) {
-                console.error("Error fetching clubs content: ", error);
-            } finally {
-                if (isMounted) {
-                    setIsLoading(false);
-                }
-            }
-        };
-        fetchClubsData();
-
-        return () => {
-            isMounted = false;
-        };
-    }, []);
-
   const handleScrollToGallery = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     const galleryElement = document.getElementById('gallery');
@@ -68,6 +29,8 @@ export function ClubsPageContent() {
       { title: 'Collaboration', icon: Handshake, description: 'Promoting teamwork and collaboration, preparing students for real-world engineering challenges.'},
       { title: 'Excellence', icon: Target, description: 'Striving for excellence in all our endeavors, from projects to workshops, setting high standards for ourselves.'}
   ];
+
+  const aboutContent = 'Vinsa is the dynamic hub for students passionate about electronics and instrumentation. We bridge the gap between academic theory and practical application through hands-on projects, workshops, and industry interactions. Our goal is to create a vibrant community of innovators and problem-solvers.';
 
   return (
     <div className="text-white bg-[#1a1a1a]">
@@ -100,17 +63,7 @@ export function ClubsPageContent() {
                 <div className="lg:col-span-2">
                     <h2 className="text-3xl lg:text-4xl font-bold font-headline text-white">About Vinsa</h2>
                     <div className="mt-6 text-white/80 leading-relaxed space-y-4">
-                       {isLoading ? (
-                            <>
-                                <Skeleton className="h-4 w-full bg-white/10 rounded" />
-                                <Skeleton className="h-4 w-full bg-white/10 rounded" />
-                                <Skeleton className="h-4 w-5/6 bg-white/10 rounded" />
-                            </>
-                        ) : (
-                             <p>
-                                {content || 'Vinsa is the dynamic hub for students passionate about electronics and instrumentation. We bridge the gap between academic theory and practical application through hands-on projects, workshops, and industry interactions. Our goal is to create a vibrant community of innovators and problem-solvers.'}
-                            </p>
-                        )}
+                        <p>{aboutContent}</p>
                     </div>
                 </div>
 
@@ -118,7 +71,7 @@ export function ClubsPageContent() {
                 <div className="lg:col-span-3">
                     <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-8 text-white">Our Mission</h2>
                     <div className="grid sm:grid-cols-3 gap-6">
-                        {missionCards.map((card, i) => (
+                        {missionCards.map((card) => (
                              <div
                                 key={card.title}
                                 className="text-center p-6 rounded-2xl transition-all duration-300 neumorphic-outset-dark"
