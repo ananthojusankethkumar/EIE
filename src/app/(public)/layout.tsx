@@ -53,10 +53,10 @@ export default function PublicLayout({
                                 key={link.href}
                                 href={link.href}
                                 className={cn(
-                                    "text-lg font-medium rounded-md transition-all duration-300",
+                                    "text-lg font-medium rounded-md transition-all duration-300 px-3 py-1",
                                     link.href === "/clubs" 
-                                      ? "p-2 text-white font-bold text-center bg-gradient-to-r from-purple-600 to-cyan-500 shadow-lg hover:shadow-xl hover:from-purple-700 hover:to-cyan-600"
-                                      : "px-3 py-1 hover:underline underline-offset-4"
+                                      ? "font-bold bg-gradient-to-r from-purple-600 to-cyan-500 bg-clip-text text-transparent"
+                                      : "hover:underline underline-offset-4"
                                 )}
                                 prefetch={false}
                                 >
