@@ -54,7 +54,7 @@ export default function PublicLayout({
                                 href={link.href}
                                 className={cn(
                                     "text-lg font-medium hover:underline underline-offset-4",
-                                    link.href === "/clubs" && "text-gradient bg-gradient-to-r from-indigo-500 via-purple-500 to-orange-500"
+                                    link.href === "/clubs" && "bg-gradient-to-r from-indigo-500 via-purple-500 to-orange-500 bg-clip-text text-transparent"
                                 )}
                                 prefetch={false}
                                 >
