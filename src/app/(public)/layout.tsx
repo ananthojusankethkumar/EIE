@@ -4,6 +4,7 @@ import { EIELogo } from "@/components/icons";
 import Link from "next/link";
 import { ArrowRight, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -51,7 +52,9 @@ export default function PublicLayout({
                                 <Link
                                 key={link.href}
                                 href={link.href}
-                                className="text-lg font-medium hover:underline underline-offset-4"
+                                className={cn("text-lg font-medium hover:underline underline-offset-4",
+                                    link.href === "/clubs" && "text-gradient bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500"
+                                )}
                                 prefetch={false}
                                 >
                                 {link.label}
