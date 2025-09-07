@@ -11,10 +11,10 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 // and place images with these exact names inside it.
 // To add or change images, edit this list and update the files in the folder.
 const galleryImages = [
-    '16.jpg',
-    '19.jpg',
-    '18.jpg',
-    '17.jpg',
+    '1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', 
+    '6.jpg', '7.jpg', '8.jpg', '9.jpg', '10.jpg', 
+    '11.jpg', '12.jpg', '13.jpg', '14.jpg', '15.jpg', 
+    '16.jpg', '17.jpg', '18.jpg', '19.jpg',
 ];
 
 export function ClubsPageContent() {
@@ -52,7 +52,7 @@ export function ClubsPageContent() {
                 </DialogTrigger>
                 <DialogContent className="max-w-4xl bg-black/50 backdrop-blur-lg border-white/20 text-white">
                     <DialogHeader>
-                        <DialogTitle className="text-white font-headline text-2xl">Glimpses of Vinsa</DialogTitle>
+                        <DialogTitle className="text-white font-headline text-2xl">Vinsa Gallery</DialogTitle>
                     </DialogHeader>
                      {galleryImages.length > 0 ? (
                         <Carousel className="w-full">
@@ -114,6 +114,25 @@ export function ClubsPageContent() {
                     </div>
                 </div>
             </div>
+        </section>
+
+        {/* Glimpses Section */}
+        <section id="glimpses" className="mt-20 md:mt-32 animate-slide-in-from-bottom" style={{animationDelay: '600ms'}}>
+          <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center text-white mb-8">Glimpses of Vinsa</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {galleryImages.slice(0, 8).map((image, index) => (
+              <div key={index} className="overflow-hidden rounded-2xl bg-black/20 border border-white/10 shadow-lg neumorphic-outset-dark">
+                <Image
+                  src={`/vinsa-gallery/${image}`}
+                  alt={`Vinsa Glimpse ${index + 1}`}
+                  width={400}
+                  height={400}
+                  data-ai-hint="club event"
+                  className="aspect-square object-cover w-full h-full hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            ))}
+          </div>
         </section>
       </div>
     </div>
