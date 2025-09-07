@@ -4,26 +4,20 @@
 import { Button } from "@/components/ui/button";
 import { Award, Handshake, Target } from "lucide-react";
 import Image from "next/image";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 // IMPORTANT: Create a folder at `public/vinsa-gallery/`
 // and place images with these exact names inside it.
 // To add or change images, edit this list and update the files in the folder.
 const galleryImages = [
-    '1.jpg',
-    '2.jpg',
-    '3.jpg',
-    '4.jpg',
+    '16.jpg',
+    '19.jpg',
+    '18.jpg',
+    '17.jpg',
 ];
 
 export function ClubsPageContent() {
-  const handleScrollToGallery = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
-    const galleryElement = document.getElementById('gallery');
-    if (galleryElement) {
-        galleryElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   const missionCards = [
       { title: 'Innovation', icon: Award, description: 'Fostering a culture of innovation and creativity among students, encouraging them to think outside the box.'},
       { title: 'Collaboration', icon: Handshake, description: 'Promoting teamwork and collaboration, preparing students for real-world engineering challenges.'},
@@ -46,14 +40,48 @@ export function ClubsPageContent() {
             <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-white/80 animate-fade-in" style={{animationDelay: '200ms'}}>
               The official club of the Department of Electronic and Instrumentation Engineering, where innovation meets excellence.
             </p>
-            <Button
-              size="lg"
-              className="mt-8 bg-white/10 border border-white/20 text-white shadow-[6px_6px_12px_rgba(0,0,0,0.2),-6px_-6px_12px_rgba(255,255,255,0.1)] hover:bg-white/20 transition-all duration-300 neumorphic-outset-dark backdrop-blur-sm animate-fade-in"
-              style={{animationDelay: '400ms'}}
-              onClick={handleScrollToGallery}
-            >
-              View Our Gallery
-            </Button>
+             <Dialog>
+                <DialogTrigger asChild>
+                     <Button
+                        size="lg"
+                        className="mt-8 bg-white/10 border border-white/20 text-white shadow-[6px_6px_12px_rgba(0,0,0,0.2),-6px_-6px_12px_rgba(255,255,255,0.1)] hover:bg-white/20 transition-all duration-300 neumorphic-outset-dark backdrop-blur-sm animate-fade-in"
+                        style={{animationDelay: '400ms'}}
+                    >
+                        View Our Gallery
+                    </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-4xl bg-black/50 backdrop-blur-lg border-white/20 text-white">
+                    <DialogHeader>
+                        <DialogTitle className="text-white font-headline text-2xl">Glimpses of Vinsa</DialogTitle>
+                    </DialogHeader>
+                     {galleryImages.length > 0 ? (
+                        <Carousel className="w-full">
+                            <CarouselContent>
+                            {galleryImages.map((image, index) => (
+                                <CarouselItem key={index}>
+                                <div className="p-1">
+                                     <Image
+                                        src={`/vinsa-gallery/${image}`}
+                                        alt={`Vinsa Gallery Image ${index + 1}`}
+                                        width={1200}
+                                        height={800}
+                                        data-ai-hint="club event"
+                                        className="aspect-video object-contain w-full h-full rounded-xl"
+                                    />
+                                </div>
+                                </CarouselItem>
+                            ))}
+                            </CarouselContent>
+                            <CarouselPrevious className="text-white border-white/50 hover:bg-white/20 hover:text-white" />
+                            <CarouselNext className="text-white border-white/50 hover:bg-white/20 hover:text-white" />
+                        </Carousel>
+                     ) : (
+                        <div className="py-12 text-center text-white/70">
+                            No gallery images have been added yet. Add images to the `public/vinsa-gallery` folder.
+                        </div>
+                     )}
+                </DialogContent>
+            </Dialog>
         </section>
 
         {/* About & Mission Combined Section */}
@@ -86,38 +114,6 @@ export function ClubsPageContent() {
                     </div>
                 </div>
             </div>
-        </section>
-
-
-        {/* Photo Gallery Section */}
-        <section id="gallery" className="mt-20 md:mt-32">
-            <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-12 text-white">Glimpses of Vinsa</h2>
-             {galleryImages.length > 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    {galleryImages.map((image, index) => (
-                        <div
-                           key={index}
-                           className="p-2 rounded-2xl transition-all duration-300 neumorphic-outset-dark hover:shadow-[8px_8px_16px_#111,-8px_-8px_16px_#232323] animate-fade-in"
-                           style={{animationDelay: `${index * 100}ms`}}
-                        >
-                            <Image
-                                src={`/vinsa-gallery/${image}`}
-                                alt={`Vinsa Gallery Image ${index + 1}`}
-                                width={400}
-                                height={400}
-                                data-ai-hint="club event"
-                                className="aspect-square object-cover w-full h-full rounded-xl"
-                            />
-                        </div>
-                    ))}
-                </div>
-            ) : (
-                <div className="p-8 rounded-2xl bg-black/20 backdrop-blur-lg border border-white/10">
-                    <p className="py-12 text-center text-white/70">
-                        No gallery images have been added yet. Add images to the `public/vinsa-gallery` folder.
-                    </p>
-                </div>
-            )}
         </section>
       </div>
     </div>
