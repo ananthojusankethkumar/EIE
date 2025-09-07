@@ -11,14 +11,18 @@ import { db } from '@/lib/firebase';
 import { doc, getDoc } from "firebase/firestore";
 import { Skeleton } from "@/components/ui/skeleton";
 
-type GalleryImage = {
-  url: string;
-  storagePath: string;
-};
+// Define your images here.
+// IMPORTANT: You must create a folder at `public/vinsa-gallery/`
+// and place images with these exact names inside it.
+const galleryImages = [
+    '1.jpg',
+    '2.jpg',
+    '3.jpg',
+    '4.jpg',
+];
 
 export function ClubsPageContent() {
     const [content, setContent] = useState('');
-    const [images, setImages] = useState<GalleryImage[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -32,9 +36,8 @@ export function ClubsPageContent() {
                     if (docSnap.exists()) {
                         const data = docSnap.data();
                         setContent(data.content || '');
-                        setImages(data.images || []);
                     } else {
-                        console.log("No such document!");
+                        console.log("No such document for clubs page content!");
                     }
                 }
             } catch (error) {
@@ -136,20 +139,16 @@ export function ClubsPageContent() {
         {/* Photo Gallery Section */}
         <section id="gallery" className="mt-20 md:mt-32">
             <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center mb-12 text-white">Glimpses of Vinsa</h2>
-             {isLoading ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                    {[...Array(4)].map((_, i) => <Skeleton key={i} className="aspect-square w-full rounded-2xl bg-white/10" />)}
-                </div>
-            ) : images.length > 0 ? (
+             {galleryImages.length > 0 ? (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    {images.map((image, index) => (
+                    {galleryImages.map((image, index) => (
                         <div
-                           key={image.storagePath}
+                           key={index}
                            className="p-2 rounded-2xl transition-all duration-300 neumorphic-outset-dark hover:shadow-[8px_8px_16px_#111,-8px_-8px_16px_#232323] animate-fade-in"
                            style={{animationDelay: `${index * 100}ms`}}
                         >
                             <Image
-                                src={image.url}
+                                src={`/vinsa-gallery/${image}`}
                                 alt={`Vinsa Gallery Image ${index + 1}`}
                                 width={400}
                                 height={400}
@@ -162,7 +161,7 @@ export function ClubsPageContent() {
             ) : (
                 <div className="p-8 rounded-2xl bg-black/20 backdrop-blur-lg border border-white/10">
                     <p className="py-12 text-center text-white/70">
-                        No gallery images have been uploaded yet. Check back soon!
+                        No gallery images have been added yet. Add images to the `public/vinsa-gallery` folder.
                     </p>
                 </div>
             )}

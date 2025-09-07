@@ -12,7 +12,6 @@ import {
   Briefcase,
   Calendar,
   FileText,
-  Group,
   LayoutDashboard,
   LogOut,
   Users,
@@ -40,7 +39,6 @@ const menuItems = [
   { href: "/dashboard/events", icon: Calendar, label: "Events" },
   { href: "/dashboard/placements-achievements", icon: Briefcase, label: "Placements" },
   { href: "/dashboard/documents", icon: FileText, label: "Documents" },
-  { href: "/dashboard/clubs", icon: Group, label: "Vinsa" },
 ];
 
 export default function DashboardLayout({

@@ -3,7 +3,6 @@ import {
   Briefcase,
   Calendar,
   FileText,
-  Group,
   Users,
 } from "lucide-react";
 import {
@@ -38,12 +37,6 @@ const modules = [
     description: "Upload and manage official documents.",
     icon: FileText,
     href: "/dashboard/documents",
-  },
-  {
-    title: "Vinsa Club",
-    description: "Update Vinsa club activities and interactions.",
-    icon: Group,
-    href: "/dashboard/clubs",
   },
 ];
 
