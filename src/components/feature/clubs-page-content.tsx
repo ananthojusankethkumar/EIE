@@ -17,6 +17,9 @@ const galleryImages = [
     '16.jpg', '17.jpg', '18.jpg', '19.jpg',
 ];
 
+const glimpseImages = ['16.jpg', '19.jpg', '18.jpg', '17.jpg'];
+
+
 export function ClubsPageContent() {
   const missionCards = [
       { title: 'Innovation', icon: Award, description: 'Fostering a culture of innovation and creativity among students, encouraging them to think outside the box.'},
@@ -119,8 +122,8 @@ export function ClubsPageContent() {
         {/* Glimpses Section */}
         <section id="glimpses" className="mt-20 md:mt-32 animate-slide-in-from-bottom" style={{animationDelay: '600ms'}}>
           <h2 className="text-3xl lg:text-4xl font-bold font-headline text-center text-white mb-8">Glimpses of Vinsa</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {galleryImages.slice(0, 8).map((image, index) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {glimpseImages.map((image, index) => (
               <div key={index} className="overflow-hidden rounded-2xl bg-black/20 border border-white/10 shadow-lg neumorphic-outset-dark">
                 <Image
                   src={`/vinsa-gallery/${image}`}
