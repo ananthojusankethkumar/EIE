@@ -184,7 +184,7 @@ export default function ClubsPage() {
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="gallery-images">Photo Gallery</Label>
+            <Label>Photo Gallery</Label>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {images.map((img, index) => (
                 <div key={img.storagePath} className="relative group">
@@ -222,7 +222,7 @@ export default function ClubsPage() {
                 <ImagePlus className="h-8 w-8" />
                 <span>Upload More</span>
               </Label>
-              <Input id="gallery-upload" type="file" multiple accept="image/*" className="hidden" onChange={handleImageUpload} disabled={isSaving} />
+              <Input id="gallery-upload" type="file" multiple accept="image/*" className="sr-only" onChange={handleImageUpload} disabled={isSaving} />
             </div>
           </div>
         </CardContent>
