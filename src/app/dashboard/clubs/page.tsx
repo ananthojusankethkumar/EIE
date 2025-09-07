@@ -31,6 +31,7 @@ export default function ClubsPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
+  const [docExists, setDocExists] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -43,6 +44,9 @@ export default function ClubsPage() {
             const data = docSnap.data();
             setContent(data.content || '');
             setImages(data.images || []);
+            setDocExists(true);
+          } else {
+            setDocExists(false);
           }
         }
       } catch (error: any) {
@@ -109,23 +113,21 @@ export default function ClubsPage() {
 
       // 2. Update Firestore
       const docRef = doc(db, 'pages', PAGE_ID);
-      const docSnap = await getDoc(docRef);
-      
       const allImages = [...images, ...newUploadedImages];
-
-      if (docSnap.exists()) {
-        await updateDoc(docRef, {
-          content,
-          images: allImages,
-          updatedAt: serverTimestamp(),
-        });
+      const dataToSave = {
+        content,
+        images: allImages,
+        updatedAt: serverTimestamp(),
+      };
+      
+      if (docExists) {
+        await updateDoc(docRef, dataToSave);
       } else {
         await setDoc(docRef, {
-          content,
-          images: allImages,
+          ...dataToSave,
           createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
         });
+        setDocExists(true); // After creating, the doc now exists
       }
 
       setImages(allImages);
