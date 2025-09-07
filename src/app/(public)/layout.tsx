@@ -10,7 +10,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/faculty", label: "Faculty" },
   { href: "/research", label: "Research" },
-  { href: "/clubs", label: "Clubs" },
+  { href: "/clubs", label: "Vinsa" },
   { href: "/achievements", label: "Achievements" },
   { href: "/placements", label: "Placements" },
   { href: "/events", label: "Events" },
