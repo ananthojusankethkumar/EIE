@@ -24,6 +24,7 @@ export function ClubsPageContent() {
     useEffect(() => {
         let isMounted = true;
         const fetchClubsData = async () => {
+            setIsLoading(true);
             try {
                 const docRef = doc(db, 'pages', 'clubs-and-interactions');
                 const docSnap = await getDoc(docRef);
@@ -161,7 +162,7 @@ export function ClubsPageContent() {
             ) : (
                 <div className="p-8 rounded-2xl bg-black/20 backdrop-blur-lg border border-white/10">
                     <p className="py-12 text-center text-white/70">
-                        No gallery images have been uploaded yet.
+                        No gallery images have been uploaded yet. Check back soon!
                     </p>
                 </div>
             )}
