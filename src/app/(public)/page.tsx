@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Lightbulb, Briefcase, Phone, Rss, Star, Users } from "lucide-react";
+import { ArrowRight, CalendarCheck, Lightbulb, Briefcase, Phone, Rss, Star, Users, BrainCircuit, Building, Award } from "lucide-react";
 
 const featureCards = [
   { title: "Our Faculty", description: "Meet our dedicated and experienced professors and staff.", href: "/faculty", icon: Users },
@@ -14,6 +14,31 @@ const featureCards = [
   { title: "Newsletters", description: "Read our latest newsletters and official documents.", href: "/newsletters", icon: Rss },
   { title: "Vinsa Club", description: "Get involved with our vibrant student-led club and organization.", href: "/clubs", icon: Users },
   { title: "Contact Us", description: "Get in touch with the department for inquiries.", href: "/contact", icon: Phone },
+];
+
+const careerSections = [
+    {
+        title: "Automation & Core Industries",
+        icon: Building,
+        content: [
+            { category: "Automation", items: "PLC, SCADA, DCS, Robotics" },
+            { category: "Core Sector", items: "Process and Manufacturing, Oil & Gas, Chemical, Pharmaceutical, Power Plants, Steel Plants, Paper Industry, Sensor Technology, Cement Industry" },
+        ]
+    },
+    {
+        title: "Electronics & Chip Design",
+        icon: BrainCircuit,
+        content: [
+            { category: "Key Areas", items: "Chip Designing, Embedded Systems, VLSI, PCB Design, Networking" }
+        ]
+    },
+    {
+        title: "Government & PSU Opportunities",
+        icon: Award,
+        content: [
+            { category: "Organizations", items: "ONGC, SAIL, IOCL, BPCL, HPCL, NTPC, BHEL, ISRO, ECIL, HAL, DRDO, BEL, NPCIL, GAIL" },
+        ]
+    }
 ];
 
 export default function HomePage() {
@@ -129,6 +154,42 @@ export default function HomePage() {
                         </div>
                     </Link>
                   ))}
+                </div>
+            </div>
+        </section>
+
+        <section id="career-opportunities" className="w-full py-12 md:py-24 lg:py-32 bg-background">
+            <div className="container px-4 md:px-6">
+                <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                    <div className="space-y-2">
+                        <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Career Scope</div>
+                        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Career Opportunities</h2>
+                        <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                           Our curriculum is designed to open doors to a vast range of career paths in both the public and private sectors, from core engineering roles to cutting-edge technology development.
+                        </p>
+                    </div>
+                </div>
+                <div className="mx-auto grid max-w-5xl gap-8 py-12 lg:grid-cols-3">
+                    {careerSections.map((section) => (
+                         <div key={section.title} className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 flex flex-col items-start gap-4">
+                            <section.icon className="h-10 w-10 text-primary" />
+                            <h3 className="text-xl font-bold font-headline">{section.title}</h3>
+                            <div className="space-y-2 text-left">
+                                {section.content.map((item) => (
+                                    <div key={item.category}>
+                                        <p className="font-semibold">{item.category}:</p>
+                                        <p className="text-sm text-muted-foreground">{item.items}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <div className="text-center">
+                    <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-6 max-w-md mx-auto">
+                        <h3 className="text-xl font-bold font-headline">Professional Memberships</h3>
+                         <p className="text-muted-foreground mt-2">Our department is a proud member of the <span className="font-semibold text-primary">ISOI - Instrument Society of India</span>, connecting our students with a nationwide network of professionals.</p>
+                    </div>
                 </div>
             </div>
         </section>
