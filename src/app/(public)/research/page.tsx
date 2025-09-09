@@ -72,7 +72,7 @@ const facultyPublications = [
 
 const studentPublications = [
     {
-        authors: "G.Srivatsasa, G.Anjith, P.Pravallika, Kasani Shivasaikrishna",
+        authors: "G.Srivatsasa, G.Anjith, P.Pravallika",
         title: "Energy-Efficient Telemetry System Using LoRa and HackRF One for Real-Time Data Acquisition",
         journal: "Energy-Efficient Telemetry System Using LoRa and HackRF One for Real-Time Data Acquisition",
         issn: "N/A",
@@ -82,7 +82,7 @@ const studentPublications = [
         link: "#",
     },
     {
-        authors: "Mekala Shivudu, MD. Baleegh Alam Khan, S. Sai Lekhith",
+        authors: "Kasani Shivasaikrishna, Mekala Shivudu, MD. Baleegh Alam Khan, S. Sai Lekhith",
         title: "Design and Analysis of Piezoelectric MEMS Resonator",
         journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
         issn: "2321-9653",
