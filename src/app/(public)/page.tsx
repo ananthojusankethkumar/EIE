@@ -131,33 +131,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-primary/10">
-           <div className="container px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center">
-                    <div className="space-y-2">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Explore Our Department</h2>
-                        <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                            Dive deeper into what makes our department a place of excellence and opportunity.
-                        </p>
-                    </div>
-                </div>
-                <div className="mx-auto grid grid-cols-1 gap-6 py-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                  {featureCards.map((card) => (
-                    <Link href={card.href} key={card.title}>
-                        <div className="group h-full rounded-lg border bg-card text-card-foreground shadow-sm hover:bg-card/80 hover:border-primary/50 transition-all p-6 flex flex-col items-start gap-4">
-                            <card.icon className="h-8 w-8 text-primary" />
-                            <h3 className="text-lg font-bold font-headline">{card.title}</h3>
-                            <p className="text-sm text-muted-foreground">{card.description}</p>
-                            <div className="mt-auto flex items-center text-sm font-medium text-primary group-hover:underline">
-                                Learn More <ArrowRight className="ml-1 h-4 w-4" />
-                            </div>
-                        </div>
-                    </Link>
-                  ))}
-                </div>
-            </div>
-        </section>
-
         <section id="career-opportunities" className="w-full py-12 md:py-24 lg:py-32 bg-background">
             <div className="container px-4 md:px-6">
                 <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -190,6 +163,33 @@ export default function HomePage() {
                         <h3 className="text-xl font-bold font-headline">Professional Memberships</h3>
                          <p className="text-muted-foreground mt-2">Our department is a proud member of the <span className="font-semibold text-primary">ISOI - Instrument Society of India</span>, connecting our students with a nationwide network of professionals.</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-primary/10">
+           <div className="container px-4 md:px-6">
+                <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                    <div className="space-y-2">
+                        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Explore Our Department</h2>
+                        <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                            Dive deeper into what makes our department a place of excellence and opportunity.
+                        </p>
+                    </div>
+                </div>
+                <div className="mx-auto grid grid-cols-1 gap-6 py-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                  {featureCards.map((card) => (
+                    <Link href={card.href} key={card.title}>
+                        <div className="group h-full rounded-lg border bg-card text-card-foreground shadow-sm hover:bg-card/80 hover:border-primary/50 transition-all p-6 flex flex-col items-start gap-4">
+                            <card.icon className="h-8 w-8 text-primary" />
+                            <h3 className="text-lg font-bold font-headline">{card.title}</h3>
+                            <p className="text-sm text-muted-foreground">{card.description}</p>
+                            <div className="mt-auto flex items-center text-sm font-medium text-primary group-hover:underline">
+                                Learn More <ArrowRight className="ml-1 h-4 w-4" />
+                            </div>
+                        </div>
+                    </Link>
+                  ))}
                 </div>
             </div>
         </section>
