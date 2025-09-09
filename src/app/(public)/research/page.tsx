@@ -70,6 +70,59 @@ const facultyPublications = [
     },
 ];
 
+const studentPublications = [
+    {
+        authors: "G.Srivatsasa, G.Anjith, P.Pravallika, Kasani Shivasaikrishna",
+        title: "Energy-Efficient Telemetry System Using LoRa and HackRF One for Real-Time Data Acquisition",
+        journal: "Energy-Efficient Telemetry System Using LoRa and HackRF One for Real-Time Data Acquisition",
+        issn: "N/A",
+        volume: "N/A",
+        indexing: "Conference",
+        year: "2024-25",
+        link: "#",
+    },
+    {
+        authors: "Mekala Shivudu, MD. Baleegh Alam Khan, S. Sai Lekhith",
+        title: "Design and Analysis of Piezoelectric MEMS Resonator",
+        journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
+        issn: "2321-9653",
+        volume: "N/A",
+        indexing: "Journal",
+        year: "2024-25",
+        link: "#",
+    },
+    {
+        authors: "K. Sreja, J. Rathwik Reddy, G. Satish",
+        title: "Automated Food Grain Monitoring System Using IOT",
+        journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
+        issn: "2321-9653",
+        volume: "N/A",
+        indexing: "Journal",
+        year: "2024-25",
+        link: "#",
+    },
+    {
+        authors: "N. Vishwateja, S. Ankitha, Najmin Begum",
+        title: "Automatic PCB Verification System through Image Processing using LabVIEW",
+        journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
+        issn: "2321-9653",
+        volume: "N/A",
+        indexing: "Journal",
+        year: "2024-25",
+        link: "#",
+    },
+    {
+        authors: "E. Bhavana, P. Manideep, S. Dinesh Kumar",
+        title: "Integration of Wireless Charging Into Road Networks for Electrical Vehicles",
+        journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
+        issn: "2321-9653",
+        volume: "N/A",
+        indexing: "Journal",
+        year: "2024-25",
+        link: "#",
+    },
+];
+
 export default function ResearchPage() {
   return (
     <div className="container mx-auto py-8 px-4 sm:px-6 lg:px-8 animate-fade-in">
@@ -165,11 +218,38 @@ export default function ResearchPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  <TableRow>
-                    <TableCell colSpan={8} className="text-center h-24 text-muted-foreground">
-                      No student publications have been added yet. Data will be populated soon.
-                    </TableCell>
-                  </TableRow>
+                   {studentPublications.length > 0 ? (
+                    studentPublications.map((pub, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-medium">{pub.authors}</TableCell>
+                        <TableCell>{pub.title}</TableCell>
+                        <TableCell>{pub.journal}</TableCell>
+                        <TableCell>{pub.issn}</TableCell>
+                        <TableCell>{pub.volume}</TableCell>
+                        <TableCell>
+                          <Badge variant="secondary">{pub.indexing}</Badge>
+                        </TableCell>
+                        <TableCell>{pub.year}</TableCell>
+                        <TableCell>
+                          {pub.link !== "#" ? (
+                            <Button variant="ghost" size="icon" asChild>
+                              <a href={pub.link} target="_blank" rel="noopener noreferrer">
+                                <LinkIcon className="h-4 w-4" />
+                              </a>
+                            </Button>
+                          ) : (
+                            <span>N/A</span>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={8} className="text-center h-24 text-muted-foreground">
+                        No student publications have been added yet. Data will be populated soon.
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             </div>
