@@ -17,13 +17,13 @@ import {
 import { Briefcase } from "lucide-react";
 
 const placementsData = [
-    { sno: 1, name: 'Mr.M.Dinesh', rollno: '17891A1017', company: 'Byjus', pkg: '10LPA' },
-    { sno: 2, name: 'Ms.K.Vishnu Priya', rollno: '17891A1048', company: 'PWC', pkg: '6 LPA' },
-    { sno: 3, name: 'Ms.D.Sahithi Bharadwaj', rollno: '17891A1017', company: 'Accenture', pkg: '4.5LPA' },
-    { sno: 4, name: 'Mr.V.Vinaysai', rollno: '17891A1018', company: 'Accenture', pkg: '4.5LPA' },
-    { sno: 5, name: 'Ms.M.Pranathi', rollno: '17891A1037', company: 'Cognizant', pkg: '4.5 LPA' },
-    { sno: 6, name: 'Ms.C.Deekshitha', rollno: '17891A1016', company: 'TCS', pkg: '3.6LPA' },
-    { sno: 7, name: 'Ms.M.Bhavana Reddy', rollno: '18891A1018', company: 'Wipro', pkg: '6.5LPA' },
+    { sno: 1, name: 'MR.M.DINESH', rollno: '17891A1017', company: 'BYJUS', pkg: '10LPA' },
+    { sno: 2, name: 'MS.K.VISHNU PRIYA', rollno: '17891A1048', company: 'PWC', pkg: '6 LPA' },
+    { sno: 3, name: 'MS.D.SAHITHI BHARADWAJ', rollno: '17891A1017', company: 'ACCENTURE', pkg: '4.5LPA' },
+    { sno: 4, name: 'MR.V.VINAYSAI', rollno: '17891A1018', company: 'ACCENTURE', pkg: '4.5LPA' },
+    { sno: 5, name: 'MS.M.PRANATHI', rollno: '17891A1037', company: 'COGNIZANT', pkg: '4.5 LPA' },
+    { sno: 6, name: 'MS.C.DEEKSHITHA', rollno: '17891A1016', company: 'TCS', pkg: '3.6LPA' },
+    { sno: 7, name: 'MS.M.BHAVANA REDDY', rollno: '18891A1018', company: 'WIPRO', pkg: '6.5LPA' },
     { sno: 8, name: 'PYDIPALLI DHRUVITHA', rollno: '20891A1016', company: 'DEXTERITY EDUTECH PRIVATE LIMITED', pkg: '4LPA' },
     { sno: 9, name: 'SHAIKTHASEEM', rollno: '20891A1020', company: 'DEXTERITY EDUTECH PRIVATE LIMITED', pkg: '4LPA' },
     { sno: 10, name: 'RANKA AJAY KUMAR', rollno: '21895A1001', company: 'DEXTERITY EDUTECH PRIVATE LIMITED', pkg: '4LPA' },
