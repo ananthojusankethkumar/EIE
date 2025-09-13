@@ -61,9 +61,6 @@ export default function AchievementsPage() {
             </h2>
             <p className="text-muted-foreground mb-6">{goldMedalWinner.description}</p>
             <div className="flex items-center gap-4">
-               <Avatar className="h-24 w-24 border-4 border-primary/20">
-                  <AvatarFallback>{goldMedalWinner.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-              </Avatar>
               <div>
                   <h3 className="text-xl font-bold font-headline">{goldMedalWinner.name}</h3>
                   <p className="text-muted-foreground">{goldMedalWinner.id}</p>
