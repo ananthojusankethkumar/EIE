@@ -25,12 +25,8 @@ export default function PublicLayout({
 }) {
   return (
     <div className="flex flex-col min-h-dvh bg-background text-foreground">
-      <header className="px-4 lg:px-6 h-16 flex items-center bg-background/95 backdrop-blur-sm sticky top-0 z-50 border-b">
-        <Link href="/" className="flex items-center justify-center gap-2" prefetch={false}>
-          <Image src="/vinsa-gallery/40.jpeg" alt="EIE Department Logo" width={32} height={32} className="rounded-full" />
-          <span className="font-bold text-lg font-headline">EIE Department</span>
-        </Link>
-        <div className="ml-auto flex items-center gap-4">
+      <header className="px-4 lg:px-6 h-16 flex items-center justify-between bg-background/95 backdrop-blur-sm sticky top-0 z-50 border-b">
+        <div className="flex items-center gap-4">
             <Sheet>
                 <SheetTrigger asChild>
                     <Button variant="outline" size="icon">
@@ -70,6 +66,13 @@ export default function PublicLayout({
                     </div>
                 </SheetContent>
             </Sheet>
+            <Link href="/" className="flex items-center justify-center gap-2" prefetch={false}>
+                <Image src="/vinsa-gallery/40.jpeg" alt="EIE Department Logo" width={32} height={32} className="rounded-full" />
+                <span className="font-bold text-lg font-headline">EIE Department</span>
+            </Link>
+        </div>
+        <div className="hidden md:flex items-center gap-2">
+            <span className="font-semibold text-sm text-muted-foreground">Vignan Institute of technology and science</span>
         </div>
       </header>
       <main className="flex-1">{children}</main>
