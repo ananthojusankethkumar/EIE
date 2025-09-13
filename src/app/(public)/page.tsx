@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarCheck, Lightbulb, Briefcase, Phone, Rss, Star, Users, BrainCircuit, Building, Award } from "lucide-react";
+import { ArrowRight, CalendarCheck, Lightbulb, Briefcase, Phone, Rss, Star, Users, BrainCircuit, Building, Award, CheckCircle, GraduationCap, FlaskConical, Medal, FileText, TrendingUp } from "lucide-react";
 
 const featureCards = [
   { title: "Our Faculty", description: "Meet our dedicated and experienced professors and staff.", href: "/faculty", icon: Users },
@@ -41,6 +41,17 @@ const careerSections = [
     }
 ];
 
+const departmentHighlights = [
+  { icon: CheckCircle, text: 'Approved by AICTE New Delhi, Affiliated to JNTUH' },
+  { icon: TrendingUp, text: '91.3% placements in 2021-22 A.Y with Highest Package of Rs: 10 Lakhs/Annum' },
+  { icon: Users, text: 'Faculty members from premier Institutions' },
+  { icon: GraduationCap, text: 'All India GATE Ranks' },
+  { icon: FileText, text: 'No of Patents: 03' },
+  { icon: Medal, text: 'University Gold Medal from JNTUH Hyderabad' },
+  { icon: Users, text: 'ISOI Hyderabad Chapter' },
+  { icon: FlaskConical, text: 'Well established Academic & Research Laboratories' },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -68,7 +79,7 @@ export default function HomePage() {
                 </div>
               </div>
               <Image
-                src="https://picsum.photos/600/400"
+                src="https://picsum.photos/seed/1/600/400"
                 width="600"
                 height="400"
                 alt="Hero"
@@ -92,7 +103,7 @@ export default function HomePage() {
             </div>
             <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
               <Image
-                src="https://picsum.photos/600/400"
+                src="https://picsum.photos/seed/2/600/400"
                 width="600"
                 height="400"
                 alt="About"
@@ -127,6 +138,30 @@ export default function HomePage() {
                   </li>
                 </ul>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="highlights" className="w-full py-12 md:py-24 lg:py-32 bg-primary/10">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm">Department Preface</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Department Highlights</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  A glimpse into the key achievements and milestones of the Electronic and Instrumentation Engineering department.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid max-w-5xl gap-8 py-12 sm:grid-cols-2 lg:grid-cols-3">
+              {departmentHighlights.map((highlight, index) => (
+                <div key={index} className="flex items-start gap-4">
+                  <highlight.icon className="h-8 w-8 text-primary flex-shrink-0 mt-1" />
+                  <div>
+                    <p className="text-base text-foreground">{highlight.text}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -196,3 +231,5 @@ export default function HomePage() {
     </>
   );
 }
+
+    
