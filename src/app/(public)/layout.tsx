@@ -27,7 +27,7 @@ export default function PublicLayout({
     <div className="flex flex-col min-h-dvh bg-background text-foreground">
       <header className="px-4 lg:px-6 h-16 flex items-center bg-background/95 backdrop-blur-sm sticky top-0 z-50 border-b">
         <Link href="/" className="flex items-center justify-center gap-2" prefetch={false}>
-          <Image src="/vinsa-gallery/39.jpg" alt="EIE Department Logo" width={32} height={32} className="rounded-full" />
+          <Image src="/vinsa-gallery/39.jpeg" alt="EIE Department Logo" width={32} height={32} className="rounded-full" />
           <span className="font-bold text-lg font-headline">EIE Department</span>
         </Link>
         <div className="ml-auto flex items-center gap-4">
@@ -44,7 +44,7 @@ export default function PublicLayout({
                     </SheetHeader>
                     <div className="grid gap-4 py-6">
                         <Link href="/" className="flex items-center gap-2" prefetch={false}>
-                            <Image src="/vinsa-gallery/39.jpg" alt="EIE Department Logo" width={32} height={32} className="rounded-full" />
+                            <Image src="/vinsa-gallery/39.jpeg" alt="EIE Department Logo" width={32} height={32} className="rounded-full" />
                             <span className="font-bold text-lg font-headline">EIE Department</span>
                         </Link>
                         <nav className="grid gap-2 mt-4">
