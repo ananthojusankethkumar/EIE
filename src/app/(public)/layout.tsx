@@ -72,7 +72,7 @@ export default function PublicLayout({
             </Link>
         </div>
         <div className="hidden md:flex items-center gap-2">
-            <span className="font-semibold text-sm text-muted-foreground">Vignan Institute of technology and science</span>
+            <span className="font-semibold text-sm text-muted-foreground">Vignan Institute of Technology and Science</span>
         </div>
       </header>
       <main className="flex-1">{children}</main>
