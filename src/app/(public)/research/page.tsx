@@ -82,21 +82,21 @@ const studentPublications = [
         link: "#",
     },
     {
-        authors: "Kasani Shivasaikrishna, Mekala Shivudu, MD. Baleegh Alam Khan",
+        authors: "Kasani Shivasaikrishna, Mekala Shivudu, MD. Baleegh Alam Khan, S.Sai Lekhith",
         title: "Design and Analysis of Piezoelectric MEMS Resonator",
         journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
         issn: "2321-9653",
-        volume: "N/A",
+        volume: "13",
         indexing: "Journal",
         year: "2024-25",
         link: "#",
     },
     {
-        authors: "S. Sai Lekhith, K. Sreya, J. Rathwik Reddy, G. Satish",
+        authors: "K. Sreya, J. Rathwik Reddy, G. Satish",
         title: "Automated Food Grain Monitoring System Using IOT",
         journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
         issn: "2321-9653",
-        volume: "N/A",
+        volume: "13",
         indexing: "Journal",
         year: "2024-25",
         link: "#",
@@ -106,7 +106,7 @@ const studentPublications = [
         title: "Automatic PCB Verification System through Image Processing using LabVIEW",
         journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
         issn: "2321-9653",
-        volume: "N/A",
+        volume: "13",
         indexing: "Journal",
         year: "2024-25",
         link: "#",
@@ -122,7 +122,7 @@ const studentPublications = [
         link: "#",
     },
      {
-        authors: "N. Akhil, M. Akhila, Y. Akhila",
+        authors: "Dachepally Bhavani, Erla Anusha, Padala Venkateshwar",
         title: "SCADA-Based Waste Management & Recycling System",
         journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
         issn: "2321-9653",
@@ -131,16 +131,6 @@ const studentPublications = [
         year: "2024-25",
         link: "#",
     },
-    {
-        authors: "G. Dinesh, M. Hema Varshini, P. Chandrika",
-        title: "Design and implementation of Real Time Patient Monitoring System",
-        journal: "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
-        issn: "2321-9653",
-        volume: "13",
-        indexing: "Journal",
-        year: "2024-25",
-        link: "#",
-    }
 ];
 
 export default function ResearchPage() {
