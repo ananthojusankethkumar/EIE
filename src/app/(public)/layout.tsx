@@ -63,11 +63,6 @@ export default function PublicLayout({
                             ))}
                         </nav>
                     </ScrollArea>
-                    <div className="mt-auto border-t pt-4">
-                      <Button asChild className="w-full">
-                          <Link href="/login">Admin Login <ArrowRight className="ml-2 h-4 w-4"/></Link>
-                      </Button>
-                    </div>
                 </SheetContent>
             </Sheet>
             <Link href="/" className="flex items-center justify-center gap-2" prefetch={false}>
@@ -76,7 +71,7 @@ export default function PublicLayout({
             </Link>
         </div>
         <div className="hidden md:flex items-center gap-2">
-            <span className="font-semibold text-sm text-muted-foreground">Vignan Institute of Technology and Science</span>
+            <span className="font-semibold text-sm">Vignan Institute of Technology and Science</span>
         </div>
       </header>
       <main className="flex-1">{children}</main>
