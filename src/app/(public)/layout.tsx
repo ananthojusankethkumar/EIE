@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -33,16 +34,18 @@ export default function PublicLayout({
                         <span className="sr-only">Open navigation menu</span>
                     </Button>
                 </SheetTrigger>
-                <SheetContent side="left">
+                <SheetContent side="left" className="flex flex-col">
                     <SheetHeader>
                         <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                     </SheetHeader>
-                    <div className="grid gap-4 py-6">
+                    <div className="flex items-center gap-2 border-b pb-4">
                         <Link href="/" className="flex items-center gap-2" prefetch={false}>
                             <Image src="/vinsa-gallery/40.jpeg" alt="EIE Department Logo" width={32} height={32} className="rounded-full" />
                             <span className="font-bold text-lg font-headline">EIE Department</span>
                         </Link>
-                        <nav className="grid gap-2 mt-4">
+                    </div>
+                    <ScrollArea className="flex-1 py-4">
+                        <nav className="grid gap-2">
                            {navLinks.map((link) => (
                                 <Link
                                 key={link.href}
@@ -59,9 +62,11 @@ export default function PublicLayout({
                                 </Link>
                             ))}
                         </nav>
-                        <Button asChild className="mt-4">
-                            <Link href="/login">Admin Login <ArrowRight className="ml-2 h-4 w-4"/></Link>
-                        </Button>
+                    </ScrollArea>
+                    <div className="mt-auto border-t pt-4">
+                      <Button asChild className="w-full">
+                          <Link href="/login">Admin Login <ArrowRight className="ml-2 h-4 w-4"/></Link>
+                      </Button>
                     </div>
                 </SheetContent>
             </Sheet>
