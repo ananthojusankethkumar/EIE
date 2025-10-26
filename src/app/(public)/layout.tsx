@@ -14,7 +14,6 @@ const navLinks = [
   { href: "/achievements", label: "Achievements" },
   { href: "/placements", label: "Placements" },
   { href: "/events", label: "Events" },
-  { href: "/newsletters", label: "Newsletters" },
   { href: "/contact", label: "Contact" },
 ];
 

@@ -12,7 +12,6 @@ const featureCards = [
   { title: "Placements", description: "Explore the successful career paths of our graduates.", href: "/placements", icon: Briefcase },
   { title: "Latest Events", description: "Stay updated with our department's workshops, seminars, and activities.", href: "/events", icon: CalendarCheck },
   { title: "Research & Innovation", description: "Discover the cutting-edge research shaping the future.", href: "/research", icon: Lightbulb },
-  { title: "Newsletters", description: "Read our latest newsletters and official documents.", href: "/newsletters", icon: Rss },
   { title: "Vinsa Club", description: "Get involved with our vibrant student-led club and organization.", href: "/clubs", icon: Users },
   { title: "Contact Us", description: "Get in touch with the department for inquiries.", href: "/contact", icon: Phone },
 ];
